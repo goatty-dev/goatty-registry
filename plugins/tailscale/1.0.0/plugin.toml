@@ -1,0 +1,230 @@
+schema = 1
+id = "tailscale"
+name = "Tailscale"
+version = "1.0.0"
+summary = "Completion, short aliases and peer pickers for the Tailscale CLI you already have"
+description = """
+Tab completion for tailscale commands, flags and machine names, short aliases for the \
+commands you type most (tss for status, tsip for your IPv4 address, tsping, tsssh, …), \
+and snippets that let you pick a machine on your tailnet from a list to ping, SSH into \
+or send a file to. This plugin doesn't install Tailscale: it needs the tailscaled \
+service from your system's package or Tailscale's installer (on Windows, the Tailscale \
+app), and stays quiet when tailscale isn't installed.
+"""
+publisher = "goatty"
+homepage = "https://tailscale.com/kb/1080/cli"
+license = "BSD-3-Clause"
+keywords = ["tailscale", "vpn", "wireguard", "tailnet", "network", "ssh", "completion"]
+
+[compat]
+# The [powershell] integration for Windows (#278) landed in 0.4.0; older goatty refuses the manifest.
+goatty = ">=0.4.0"
+os = ["linux", "macos", "windows"]
+shells = ["zsh", "powershell"]
+
+[requires]
+commands = ["tailscale"]
+
+# --- Settings ----------------------------------------------------------------
+
+[[setting]]
+id = "completion"
+label = "Tab completion"
+help = "Complete tailscale subcommands, flags and machine names with Tab. Generated once by `tailscale completion zsh` (`tailscale completion powershell` on Windows) and cached until tailscale changes."
+type = "bool"
+default = true
+
+[[setting]]
+id = "aliases"
+label = "Short aliases"
+help = "Short aliases for everyday commands: tss (status), tsip (your IPv4 address), tsip6 (IPv6), tsup, tsdown, tsping, tsssh, tsnet (netcheck), tsexit (list exit nodes) and tswhois."
+type = "bool"
+default = true
+
+# --- Aliases -----------------------------------------------------------------
+
+[[alias]]
+name = "tss"
+command = "tailscale"
+args = ["status"]
+when = "aliases"
+description = "Show this machine's connection and the machines on your tailnet"
+
+[[alias]]
+name = "tsip"
+command = "tailscale"
+args = ["ip", "-4"]
+when = "aliases"
+description = "Print this machine's Tailscale IPv4 address (or another machine's: tsip <name>)"
+
+[[alias]]
+name = "tsip6"
+command = "tailscale"
+args = ["ip", "-6"]
+when = "aliases"
+description = "Print this machine's Tailscale IPv6 address (or another machine's: tsip6 <name>)"
+
+[[alias]]
+name = "tsup"
+command = "tailscale"
+args = ["up"]
+when = "aliases"
+description = "Connect to Tailscale, logging in if needed"
+
+[[alias]]
+name = "tsdown"
+command = "tailscale"
+args = ["down"]
+when = "aliases"
+description = "Disconnect from Tailscale"
+
+[[alias]]
+name = "tsping"
+command = "tailscale"
+args = ["ping"]
+when = "aliases"
+description = "Ping a machine at the Tailscale layer and show how it's routed (direct or relayed)"
+
+[[alias]]
+name = "tsssh"
+command = "tailscale"
+args = ["ssh"]
+when = "aliases"
+description = "SSH to a machine on your tailnet with Tailscale SSH"
+
+[[alias]]
+name = "tsnet"
+command = "tailscale"
+args = ["netcheck"]
+when = "aliases"
+description = "Analyze local network conditions (NAT type, UDP, nearest relay)"
+
+[[alias]]
+name = "tsexit"
+command = "tailscale"
+args = ["exit-node", "list"]
+when = "aliases"
+description = "List the exit nodes on your tailnet"
+
+[[alias]]
+name = "tswhois"
+command = "tailscale"
+args = ["whois"]
+when = "aliases"
+description = "Show the machine and user behind a Tailscale IP"
+
+# --- Snippets ----------------------------------------------------------------
+#
+# `tailscale status --peers` prints one machine per line: IP, name, owner, OS, state.
+# The name (column 2) is the value; the rest is shown dimmed next to it.
+
+[[snippet]]
+id = "ping"
+title = "Ping a machine on your tailnet"
+description = "Pings a machine through Tailscale and shows whether the connection is direct or goes through a relay (DERP)."
+tags = ["tailscale", "network"]
+keywords = ["ping", "latency", "direct", "derp", "relay", "reachable"]
+safety = "safe"
+line = "tailscale ping {peer}"
+
+[[snippet.input]]
+id = "peer"
+label = "Machine"
+[snippet.input.source]
+run = ["tailscale", "status", "--peers", "--self=false"]
+split = " "
+column = 2
+timeout = 3
+on_fail = "No machines found (is Tailscale connected? try tailscale up)"
+
+[[snippet]]
+id = "ssh"
+title = "SSH to a machine on your tailnet"
+description = "Opens an SSH session with Tailscale SSH: no keys to manage, access comes from your tailnet's policy."
+tags = ["tailscale", "ssh"]
+keywords = ["ssh", "remote", "login", "shell", "connect"]
+safety = "safe"
+line = "tailscale ssh {target}"
+
+[[snippet.input]]
+id = "target"
+label = "Machine (or user@machine)"
+[snippet.input.source]
+run = ["tailscale", "status", "--peers", "--self=false"]
+split = " "
+column = 2
+timeout = 3
+on_fail = "No machines found (is Tailscale connected? try tailscale up)"
+
+[[snippet]]
+id = "file-send"
+title = "Send a file to a machine with Taildrop"
+description = "Sends a file to one of your own machines. On the receiving machine it waits in Taildrop until you run tailscale file get."
+tags = ["tailscale", "files"]
+keywords = ["taildrop", "send", "copy", "share", "transfer"]
+safety = "safe"
+line = "tailscale file cp {file} {peer}:"
+
+[[snippet.input]]
+id = "file"
+label = "File"
+type = "path"
+must_exist = true
+
+[[snippet.input]]
+id = "peer"
+label = "Machine"
+[snippet.input.source]
+run = ["tailscale", "status", "--peers", "--self=false"]
+split = " "
+column = 2
+timeout = 3
+on_fail = "No machines found (is Tailscale connected? try tailscale up)"
+
+[[snippet]]
+id = "file-get"
+title = "Receive files sent with Taildrop"
+description = "Moves files other machines sent you with Taildrop into a folder."
+tags = ["tailscale", "files"]
+keywords = ["taildrop", "receive", "download", "inbox"]
+safety = "changes"
+line = "tailscale file get {dir}"
+
+[[snippet.input]]
+id = "dir"
+label = "Save into folder"
+type = "folder"
+default = "."
+
+[[snippet]]
+id = "exit-node-use"
+title = "Route all traffic through an exit node"
+description = "Sends all your internet traffic through another machine on your tailnet (see the list with tailscale exit-node list)."
+tags = ["tailscale", "network", "vpn"]
+keywords = ["exit node", "vpn", "route", "internet", "country"]
+safety = "changes"
+line = "tailscale set --exit-node={node}"
+
+[[snippet.input]]
+id = "node"
+label = "Exit node (name or IP)"
+placeholder = "my-server"
+
+[[snippet]]
+id = "exit-node-off"
+title = "Stop using an exit node"
+description = "Sends your internet traffic directly again instead of through an exit node."
+tags = ["tailscale", "network", "vpn"]
+keywords = ["exit node", "vpn", "off", "disable", "direct"]
+safety = "changes"
+line = "tailscale set --exit-node="
+
+[zsh]
+init = "zsh/init.zsh"
+
+[powershell]
+init = "pwsh/init.ps1"
+
+[permissions]
+shell-code = "Loads tailscale's own completion when Tab completion is on: `tailscale completion zsh`, cached in ~/.cache/goatty, or on Windows `tailscale completion powershell`, cached in goatty's cache folder."
+snippet-sources = "Runs `tailscale status --peers --self=false` (read-only) when you open a snippet's machine field, so you can pick a machine on your tailnet from a list."
