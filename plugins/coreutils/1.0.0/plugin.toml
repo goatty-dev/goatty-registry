@@ -1,0 +1,175 @@
+schema = 1
+id = "coreutils"
+name = "Coreutils"
+version = "1.0.0"
+summary = "Unix-style coreutils, find, xargs, and grep natively on Windows"
+description = """
+Microsoft's native Windows build of uutils/coreutils, findutils (`find`, `xargs`), \
+and `grep` as a single multi-call binary (`coreutils.exe`) linked under every utility name. \
+Non-conflicting commands (`grep`, `head`, `tail`, `wc`, `du`, `df`, `touch`, `find`, `xargs`, …) \
+work immediately on PATH and inside child pipelines, making goatty's built-in Basics snippets \
+and expansions work on Windows. Commands that collide with PowerShell's built-in aliases \
+(`ls`, `cat`, `cp`, `mv`, `rm`, `sort`, `tee`, …) stay PowerShell's defaults unless you turn \
+their toggles on below. Preview release: PowerShell 7.4+ is recommended for clean binary \
+pipeline streaming (7.6+ for `~` handling), and PowerShell's `Windows` argument mode may \
+require quoting care around wildcard arguments like `"*"`."""
+publisher = "goatty"
+homepage = "https://github.com/microsoft/coreutils"
+license = "MIT"
+keywords = ["coreutils", "unix", "linux", "grep", "find", "xargs", "windows", "uutils"]
+
+[compat]
+goatty = ">=0.4.0"
+os = ["windows"]
+shells = ["powershell"]
+
+[[package]]
+id = "coreutils"
+version = "2026.9.3"
+bin = ["coreutils"]
+applets = [
+  "arch",
+  "b2sum",
+  "base32",
+  "base64",
+  "basename",
+  "basenc",
+  "cat",
+  "cksum",
+  "comm",
+  "cp",
+  "csplit",
+  "cut",
+  "date",
+  "df",
+  "dirname",
+  "du",
+  "echo",
+  "env",
+  "expr",
+  "factor",
+  "false",
+  "find",
+  "fmt",
+  "fold",
+  "grep",
+  "head",
+  "hostname",
+  "join",
+  "link",
+  "ln",
+  "ls",
+  "md5sum",
+  "mkdir",
+  "mktemp",
+  "mv",
+  "nl",
+  "nproc",
+  "numfmt",
+  "od",
+  "paste",
+  "pathchk",
+  "pr",
+  "printenv",
+  "printf",
+  "ptx",
+  "pwd",
+  "readlink",
+  "realpath",
+  "rm",
+  "rmdir",
+  "seq",
+  "sha1sum",
+  "sha224sum",
+  "sha256sum",
+  "sha384sum",
+  "sha512sum",
+  "shuf",
+  "sleep",
+  "sort",
+  "split",
+  "stat",
+  "sum",
+  "tac",
+  "tail",
+  "tee",
+  "test",
+  "touch",
+  "tr",
+  "true",
+  "truncate",
+  "tsort",
+  "unexpand",
+  "uniq",
+  "unlink",
+  "uptime",
+  "wc",
+  "xargs",
+  "yes",
+]
+
+[[package.asset]]
+target = "x86_64-windows"
+url = "https://github.com/microsoft/coreutils/releases/download/v2026.9.3/coreutils-2026.9.3-x64.zip"
+sha256 = "e01a35c1856991e313564f02b540c6079274f0ecb3be22de764edd5341eabfaa"
+size = 21816732
+format = "zip"
+root = "coreutils-2026.9.3-x64"
+
+[[package.asset]]
+target = "aarch64-windows"
+url = "https://github.com/microsoft/coreutils/releases/download/v2026.9.3/coreutils-2026.9.3-arm64.zip"
+sha256 = "0ab345dc2b27a8563322ea351f99120e2b2e831f844f16c7b1a1620a20d837d1"
+size = 20930383
+format = "zip"
+root = "coreutils-2026.9.3-arm64"
+
+# --- Settings ----------------------------------------------------------------
+
+[[setting]]
+id = "replace_find_hostname"
+label = "Use coreutils for find and hostname"
+help = "Alias `find` and `hostname` in PowerShell to coreutils' versions instead of Windows' built-in System32 commands (`find.exe` still handles DOS-style `find /?` flags automatically)."
+type = "bool"
+default = true
+group = "System commands"
+
+[[setting]]
+id = "replace_text_aliases"
+label = "Use coreutils for sort and tee"
+help = "Replace PowerShell's `sort` (`Sort-Object`) and `tee` (`Tee-Object`) aliases with coreutils' `sort.exe` and `tee.exe` (required by Basics text snippets and expansions)."
+type = "bool"
+default = false
+group = "PowerShell aliases"
+
+[[setting]]
+id = "replace_file_aliases"
+label = "Use coreutils for cp, mv, rm, mkdir, rmdir, pwd"
+help = "Replace PowerShell's built-in file and directory aliases/functions (`Copy-Item`, `Move-Item`, `Remove-Item`, `New-Item`, `Get-Location`) with Unix-style coreutils commands."
+type = "bool"
+default = false
+group = "PowerShell aliases"
+
+[[setting]]
+id = "replace_ls_cat"
+label = "Use coreutils for ls and cat"
+help = "Replace PowerShell's `ls` (`Get-ChildItem`) and `cat` (`Get-Content`) aliases with coreutils. Leave off if you use the `eza` (`ls`) or `bat` (`cat`) plugins instead."
+type = "bool"
+default = false
+group = "PowerShell aliases"
+
+[[setting]]
+id = "replace_shell_aliases"
+label = "Use coreutils for echo, sleep, date"
+help = "Replace PowerShell's `echo` (`Write-Output`), `sleep` (`Start-Sleep`), and `date` (`Get-Date`) aliases with coreutils' external commands."
+type = "bool"
+default = false
+group = "PowerShell aliases"
+advanced = true
+
+[powershell]
+init = "pwsh/init.ps1"
+
+[permissions]
+binaries = "Coreutils is a multi-call program: goatty downloads official microsoft/coreutils zip releases from GitHub, verifies each archive against its pinned SHA-256 digest, and hardlinks its applets into goatty's bin/ folder."
+shell-code = "Defines global PowerShell aliases pointing to the selected coreutils applet executables (`find`, `hostname`, and any optional PowerShell alias overrides you turn on) while keeping binary pipeline streaming intact."
