@@ -8,8 +8,8 @@ Tab completion for tailscale commands, flags and machine names, short aliases fo
 commands you type most (tss for status, tsip for your IPv4 address, tsping, tsssh, …), \
 and snippets that let you pick a machine on your tailnet from a list to ping, SSH into \
 or send a file to. This plugin doesn't install Tailscale: it needs the tailscaled \
-service from your system's package or Tailscale's installer, and stays quiet when \
-tailscale isn't installed.
+service from your system's package or Tailscale's installer (on Windows, the Tailscale \
+app), and stays quiet when tailscale isn't installed.
 """
 publisher = "goatty"
 homepage = "https://tailscale.com/kb/1080/cli"
@@ -17,8 +17,10 @@ license = "BSD-3-Clause"
 keywords = ["tailscale", "vpn", "wireguard", "tailnet", "network", "ssh", "completion"]
 
 [compat]
-# Snippets with suggestion sources (#89) landed after 0.1.0.
-goatty = ">0.1.0"
+# The [powershell] integration for Windows (#278) landed in 0.4.0; older goatty refuses the manifest.
+goatty = ">=0.4.0"
+os = ["linux", "macos", "windows"]
+shells = ["zsh", "powershell"]
 
 [requires]
 commands = ["tailscale"]
@@ -28,7 +30,7 @@ commands = ["tailscale"]
 [[setting]]
 id = "completion"
 label = "Tab completion"
-help = "Complete tailscale subcommands, flags and machine names with Tab. Generated once by `tailscale completion zsh` and cached until tailscale changes."
+help = "Complete tailscale subcommands, flags and machine names with Tab. Generated once by `tailscale completion zsh` (`tailscale completion powershell` on Windows) and cached until tailscale changes."
 type = "bool"
 default = true
 
@@ -220,6 +222,9 @@ line = "tailscale set --exit-node="
 [zsh]
 init = "zsh/init.zsh"
 
+[powershell]
+init = "pwsh/init.ps1"
+
 [permissions]
-shell-code = "Loads tailscale's own zsh completion (from `tailscale completion zsh`, cached in ~/.cache/goatty) when Tab completion is on."
+shell-code = "Loads tailscale's own completion when Tab completion is on: `tailscale completion zsh`, cached in ~/.cache/goatty, or on Windows `tailscale completion powershell`, cached in goatty's cache folder."
 snippet-sources = "Runs `tailscale status --peers --self=false` (read-only) when you open a snippet's machine field, so you can pick a machine on your tailnet from a list."
