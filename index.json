@@ -1,9 +1,9 @@
 {
   "format": 1,
   "registry": "official",
-  "sequence": 7,
-  "generated": 1795473680,
-  "expires": 1803249680,
+  "sequence": 9,
+  "generated": 1796240645,
+  "expires": 1804016645,
   "plugins": {
     "atuin": {
       "name": "Atuin",
@@ -34,7 +34,13 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
         },
         "1.1.0": {
           "files": {
@@ -51,7 +57,70 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "c5584ce71bdd4cdc1bbf277df93f4db847b1c69fbc1a2035ead178446969cda3",
+            "pwsh/init.ps1": "b16bb14115cee0e6f9d1809d9d5ccd4c07f46ca6ca10d105b03f46b839522ff5",
+            "zsh/init.zsh": "5df0da1e1666a793486155e537c328f1985a38dc68edf1567c95d9d49dd03c64"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "network"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.3.0": {
+          "files": {
+            "plugin.toml": "f7278f82f4b5b2fa55807a96a8b5c51a9ae48aad4ba9cb8fd99ffaae67159d12",
+            "pwsh/init.ps1": "b16bb14115cee0e6f9d1809d9d5ccd4c07f46ca6ca10d105b03f46b839522ff5",
+            "zsh/init.zsh": "5df0da1e1666a793486155e537c328f1985a38dc68edf1567c95d9d49dd03c64"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "network"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -85,7 +154,13 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
         },
         "1.1.0": {
           "files": {
@@ -102,7 +177,70 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "59454d983c3653c3261c5ba7509a56a42c79d91a1f90f1c01a492206e7bd6854"
+          },
+          "permissions": [
+            "binaries",
+            "aliases",
+            "env",
+            "config-files"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.3.0": {
+          "files": {
+            "plugin.toml": "73f44a264fa56cec4e4756bd0f245e7c4f6ea389d2183ea7bc3214294be93710"
+          },
+          "permissions": [
+            "binaries",
+            "aliases",
+            "env",
+            "config-files"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -132,7 +270,54 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        }
+      }
+    },
+    "coreutils": {
+      "name": "Coreutils",
+      "summary": "Unix-style coreutils, find, xargs, and grep natively on Windows",
+      "publisher": "goatty",
+      "category": "environment",
+      "keywords": [
+        "coreutils",
+        "unix",
+        "linux",
+        "grep",
+        "find",
+        "xargs",
+        "windows",
+        "uutils"
+      ],
+      "homepage": "https://github.com/microsoft/coreutils",
+      "versions": {
+        "1.0.0": {
+          "files": {
+            "plugin.toml": "751281f323054c66ab0e5034b1d6efb345ef8eb67361e570dcf5b11174814eaf",
+            "pwsh/init.ps1": "1bf3a27f1f945f4af3f9dd4868fa3bdb9ba92056068a6aa64163596296fe2145"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code"
+          ],
+          "targets": [
+            "aarch64-windows",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "windows"
+          ],
+          "shells": [
+            "powershell"
+          ]
         }
       }
     },
@@ -162,7 +347,13 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
         },
         "1.1.0": {
           "files": {
@@ -177,7 +368,63 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "42de6fd40450d61049ea039cea54e0c1da55ea88c60c5ea11357922618778f16"
+          },
+          "permissions": [
+            "binaries",
+            "env"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.3.0": {
+          "files": {
+            "plugin.toml": "e477910f1d05d73c108b0acca435e1947cb639c42777af16215a5dc22c0d6579"
+          },
+          "permissions": [
+            "binaries",
+            "env"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -205,7 +452,10 @@
           ],
           "targets": [],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "shells": [
+            "zsh"
+          ]
         },
         "1.0.1": {
           "files": {
@@ -218,7 +468,10 @@
           ],
           "targets": [],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "shells": [
+            "zsh"
+          ]
         },
         "1.1.0": {
           "files": {
@@ -231,7 +484,28 @@
           ],
           "targets": [],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "c3c5c202df5c04d6ecafe4dd50aa1c75e3e2e074e784f2b20b1c423396e7536d",
+            "pwsh/init.ps1": "7a59bad74e1f785d0e76190d5540392ed31c65f2182073e5b624fffdf5455807",
+            "zsh/init.zsh": "aeccba0b232fe713e2d56dfd5681f70a588173ef3e8afecf096fae19cc451d8d"
+          },
+          "permissions": [
+            "shell-code",
+            "aliases"
+          ],
+          "targets": [],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -261,7 +535,112 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "2c986d46969a9907e7c12631aca249a1d97a0897bc39ca87b774305cea3fa2ca"
+          },
+          "permissions": [
+            "binaries"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "39461ae34607642f80db39f146c5a702bf5d7876dc99554e9f2fae3b7cbf5603"
+          },
+          "permissions": [
+            "binaries"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        }
+      }
+    },
+    "exit-vim": {
+      "name": "Exit Vim",
+      "summary": "Never search for \"how to exit Vim\" again: quit, save, undo and search in Vim from goatty's command palette",
+      "publisher": "goatty",
+      "category": "environment",
+      "keywords": [
+        "vim",
+        "neovim",
+        "nvim",
+        "vi",
+        "exit",
+        "quit",
+        "editor",
+        "help"
+      ],
+      "homepage": "https://www.vim.org/",
+      "versions": {
+        "1.0.0": {
+          "files": {
+            "plugin.toml": "f59792c377f66e3b1b9abaaf7b40c0a43f34bb3deef8fb4e79b0bf5bbae3aaba"
+          },
+          "permissions": [
+            "commands"
+          ],
+          "targets": [],
+          "goatty": ">=0.3.0",
+          "yanked": false,
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "b0cc7154c7f7944293fabb5fd701880fbb343e0d1fdaa6d4220622d1b5db3d80"
+          },
+          "permissions": [
+            "commands"
+          ],
+          "targets": [],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -293,7 +672,62 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "819e2da545ca2c703f4ba6620b5c364abe7a8a3e60183e4b0ad2941d906dbdc0"
+          },
+          "permissions": [
+            "binaries",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "3da5844aa92f8c79d77fcf25983367d55f320a9f509f764d2bf73a743dba6a42"
+          },
+          "permissions": [
+            "binaries",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -323,7 +757,66 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "969190f8733862c522cdcaf580263402a57705fdbc6d9c20e0f60d109b1f352f"
+          },
+          "permissions": [
+            "binaries",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "8fae4321b288ad6fe53a53f2e5b9e0a212187c4bf07649075faf14ba0e53a30a"
+          },
+          "permissions": [
+            "binaries",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -353,7 +846,13 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
         },
         "1.1.0": {
           "files": {
@@ -368,7 +867,66 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "3f196945fa4e20868fd16bb4e612140e7870d6eae136766df153e85b88b4b3b1"
+          },
+          "permissions": [
+            "binaries",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.3.0": {
+          "files": {
+            "plugin.toml": "91772ddf01caf1c667720eb4eb991e8ca0ddbe5c24bdbb14ec4b4c670c53e62e"
+          },
+          "permissions": [
+            "binaries",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -406,7 +964,72 @@
             "x86_64-macos"
           ],
           "goatty": ">0.1.0",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.0.1": {
+          "files": {
+            "plugin.toml": "1074dae4c7fe33a95cbe5efff8e5a0a32edd90df54b2832dbfd5708d0c73b94c",
+            "zsh/init.zsh": "328ff0b02a54a90cb1541d06742d2b0a43fbbc820d8c778e77789e79d70c3529"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "network",
+            "snippets"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "x86_64-linux",
+            "x86_64-macos"
+          ],
+          "goatty": ">0.1.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "2486ebf547207d590e0556284a7853cbb66082db828aaac7221a20ee2f5e706c",
+            "pwsh/init.ps1": "462bb8c94b9e56d67e0cf4405c3cce31348c9c8df5760b42fdc5085097994c8d",
+            "zsh/init.zsh": "328ff0b02a54a90cb1541d06742d2b0a43fbbc820d8c778e77789e79d70c3529"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "network",
+            "snippets"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -445,7 +1068,46 @@
             "x86_64-macos"
           ],
           "goatty": ">0.1.0",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "452471a028af43dc4dfe7a23e12c90498a5715cebcc4c0065bc84cc2a6571a16"
+          },
+          "permissions": [
+            "binaries",
+            "network",
+            "env",
+            "commands",
+            "snippets",
+            "snippet-sources"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -473,7 +1135,26 @@
           ],
           "targets": [],
           "goatty": ">0.1.0",
-          "yanked": false
+          "yanked": false,
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "e66a5b52b42c1ec38901461ebc91368c6ec527ec4f184b5e1f9f10535e4ed312"
+          },
+          "permissions": [
+            "snippets",
+            "snippet-sources"
+          ],
+          "targets": [],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -499,7 +1180,13 @@
           ],
           "targets": [],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
         }
       }
     },
@@ -534,7 +1221,43 @@
             "x86_64-macos"
           ],
           "goatty": ">0.1.0",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "bc2aafa77407f4ac7cbf72590bd5d1e9c997474fc168143d2ea08938809f90cd"
+          },
+          "permissions": [
+            "binaries",
+            "aliases",
+            "snippets"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -572,7 +1295,46 @@
             "x86_64-macos"
           ],
           "goatty": ">0.1.0",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "59f256b25535318ff074c6f9171f549edb536f1bf78a0f6528e42532138aee5f"
+          },
+          "permissions": [
+            "binaries",
+            "aliases",
+            "env",
+            "commands",
+            "snippets",
+            "snippet-sources"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -602,7 +1364,13 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
         },
         "1.1.0": {
           "files": {
@@ -617,7 +1385,66 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "a79e5fbcd9bb2ff00548ef2d2094c58dd2569cdf5645ae9c99a26af09c9adcb7"
+          },
+          "permissions": [
+            "binaries",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.3.0": {
+          "files": {
+            "plugin.toml": "858f7dfe4781ee9923799115d6d403c50c2b7a311affa3b1d6a4a77404d7f058"
+          },
+          "permissions": [
+            "binaries",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -652,7 +1479,72 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "3cdfc39361328b0766c2f2ee6e4b1d47fc2fb2d9c8ad761e2a29d37cffd3f130",
+            "zsh/init.zsh": "b9f5dab56f0dda8de4cdbd4f9389fc63d795c66715829dd7274fc71217bbf682"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "aliases",
+            "env"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "4fda5c400de7b7d77718b00a62c436ebdb17eb96bc479c86f5caa39c2c6e412c",
+            "zsh/init.zsh": "9cfc7da0e06b1c33b25dce6dc70d971df86e87e5744084a8525c8c2637d6bd21"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "aliases",
+            "env"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -679,7 +1571,13 @@
           ],
           "targets": [],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
         },
         "1.1.0": {
           "files": {
@@ -696,7 +1594,41 @@
             "x86_64-macos"
           ],
           "goatty": ">0.1.0",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "6c4882230f4724013a1c90783c1ace14905dd0a7f20d3762145385283b3eff5a"
+          },
+          "permissions": [
+            "binaries",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -735,7 +1667,45 @@
             "x86_64-macos"
           ],
           "goatty": ">0.1.0",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "33cbc8f34e2c4f00bdee2bb403eccfae68a9b6cf4296b41b5d324e8a24c6c765"
+          },
+          "permissions": [
+            "binaries",
+            "network",
+            "env",
+            "snippets",
+            "snippet-sources"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -765,7 +1735,13 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
         },
         "1.1.0": {
           "files": {
@@ -780,7 +1756,109 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "1ff925e29da887a3119be4d413e91b437cbaba0062138d115cc229c5dd4748e3"
+          },
+          "permissions": [
+            "binaries",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.3.0": {
+          "files": {
+            "plugin.toml": "b1b3ced16f35c522f1a9483805a6e0948c5653bccd362360815923893d58e8b3"
+          },
+          "permissions": [
+            "binaries",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        }
+      }
+    },
+    "tailscale": {
+      "name": "Tailscale",
+      "summary": "Completion, short aliases and peer pickers for the Tailscale CLI you already have",
+      "publisher": "goatty",
+      "category": "environment",
+      "keywords": [
+        "tailscale",
+        "vpn",
+        "wireguard",
+        "tailnet",
+        "network",
+        "ssh",
+        "completion"
+      ],
+      "homepage": "https://tailscale.com/kb/1080/cli",
+      "versions": {
+        "1.0.0": {
+          "files": {
+            "plugin.toml": "7688fa0ff2166843e9a264016ecf2cfabcc2180228b605e4dba77f14a39ff7d8",
+            "pwsh/init.ps1": "6576995b8b7487f5c337535ca19b4c0a1655d5281fe11da4e0a53004bfe5581d",
+            "zsh/init.zsh": "0dcda9c72d1e31b39b535b03ceb1c07bf80e66e63caed4b45db06c2aaa313cb4"
+          },
+          "permissions": [
+            "shell-code",
+            "aliases",
+            "snippets",
+            "snippet-sources"
+          ],
+          "targets": [],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -815,7 +1893,74 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "d351477873994b05a0e55ed6c6be8cbf46050fbea556229135c2d4f777e1ac20",
+            "pwsh/init.ps1": "66ad17180ddfcb146c85efe2fe8d1938581d5d37d500a131186d3067a00e8580",
+            "zsh/init.zsh": "e3d8e72f5ba9700589b01cbb0a68adca06a21cd0bfff47ba379bca7fd7978ce3"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "network",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "a726b16a4ff1ba1c3184a81dd352136e8a082e66b2e171b06d99c9b3ea4078bd",
+            "pwsh/init.ps1": "66ad17180ddfcb146c85efe2fe8d1938581d5d37d500a131186d3067a00e8580",
+            "zsh/init.zsh": "e3d8e72f5ba9700589b01cbb0a68adca06a21cd0bfff47ba379bca7fd7978ce3"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "network",
+            "aliases"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -852,7 +1997,44 @@
             "x86_64-macos"
           ],
           "goatty": ">0.1.0",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "7ae851aa4ae7c3c6a5b30e56b6e60a6d47e6ba0df6aef3a5d04e5d44357a0f94"
+          },
+          "permissions": [
+            "binaries",
+            "network",
+            "env",
+            "snippets"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -890,7 +2072,43 @@
             "x86_64-macos"
           ],
           "goatty": ">0.1.0",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "b7f2bae99c9cbf12632883cc8bf157edcbbb8e1342b69c10119dc243348a3163"
+          },
+          "permissions": [
+            "binaries",
+            "network",
+            "aliases",
+            "snippets"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -927,7 +2145,45 @@
             "x86_64-macos"
           ],
           "goatty": ">0.1.0",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "fa34be09564c35cbe221247453803c3114c00830f0ae089bc30e3f2d9828532b",
+            "pwsh/init.ps1": "4965458c1a6b5507814e649c9393b28506c8b60a82a11f7b36d4edbba20bdf68",
+            "zsh/init.zsh": "7ca151094894621c19d99a8c7dc06e914369a86fce1f9b8f5aaf2118bbb9161e"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "commands"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -963,7 +2219,43 @@
             "x86_64-macos"
           ],
           "goatty": ">0.1.0",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "d506ee29ce73ee2322b08dc73a630b7024621d86197220fa7c2f8832a85e0bd0"
+          },
+          "permissions": [
+            "binaries",
+            "aliases",
+            "snippets"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -997,7 +2289,72 @@
             "x86_64-linux"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "d42202c2fd158e4fe41eade43edfd2dfeb8ca26087dc90c89bbe8400b7f038c1",
+            "pwsh/init.ps1": "e975bd7af07ee055b5184ea1ce2636a3482c8c71bd40a43108f9dbf4b4ebe03a",
+            "zsh/init.zsh": "ed6814683e2e4d4c7142b3a0f4987beb98f5c95549a015781be8970d29f0c186"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "env"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "c71bc39589514a9bb73d8ec5e615d3cc8ebd865f43d82cef0250d129a41c2979",
+            "pwsh/init.ps1": "e975bd7af07ee055b5184ea1ce2636a3482c8c71bd40a43108f9dbf4b4ebe03a",
+            "zsh/init.zsh": "ed6814683e2e4d4c7142b3a0f4987beb98f5c95549a015781be8970d29f0c186"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "env"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
         }
       }
     },
@@ -1028,7 +2385,14 @@
             "any"
           ],
           "goatty": ">=0.0.1",
-          "yanked": false
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
         }
       }
     }
