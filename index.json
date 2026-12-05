@@ -1,9 +1,9 @@
 {
   "format": 1,
   "registry": "official",
-  "sequence": 9,
-  "generated": 1796240645,
-  "expires": 1804016645,
+  "sequence": 10,
+  "generated": 1796501846,
+  "expires": 1804277846,
   "plugins": {
     "atuin": {
       "name": "Atuin",
@@ -273,6 +273,27 @@
           "yanked": false,
           "os": [
             "linux"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "d17dcbd300072e2e6ef59629ba3ba35529f221cea138c2751028abb38289994e"
+          },
+          "permissions": [
+            "binaries"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "x86_64-linux"
+          ],
+          "goatty": ">=0.0.1",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
           ],
           "shells": [
             "zsh"
@@ -1187,6 +1208,24 @@
           "shells": [
             "zsh"
           ]
+        },
+        "1.1.0": {
+          "files": {
+            "plugin.toml": "a4ecf2fdfe732dc0c54180c0a848751cbfbd7f78b42010b7589317f628f16617"
+          },
+          "permissions": [
+            "aliases"
+          ],
+          "targets": [],
+          "goatty": ">=0.0.1",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
         }
       }
     },
@@ -1518,6 +1557,37 @@
         "1.2.0": {
           "files": {
             "plugin.toml": "4fda5c400de7b7d77718b00a62c436ebdb17eb96bc479c86f5caa39c2c6e412c",
+            "zsh/init.zsh": "9cfc7da0e06b1c33b25dce6dc70d971df86e87e5744084a8525c8c2637d6bd21"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "aliases",
+            "env"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.3.0": {
+          "files": {
+            "plugin.toml": "737fe7ec333f1489d6669d24281305a0e8c3f6adc2d497d803b7ba7afccb7e10",
             "zsh/init.zsh": "9cfc7da0e06b1c33b25dce6dc70d971df86e87e5744084a8525c8c2637d6bd21"
           },
           "permissions": [
