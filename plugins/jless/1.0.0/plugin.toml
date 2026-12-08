@@ -1,0 +1,134 @@
+schema = 1
+id = "jless"
+name = "jless"
+version = "1.0.0"
+summary = "Interactive JSON and YAML viewer: fold, search and copy with Vim-style keys"
+description = """
+jless opens JSON or YAML (from a file or a pipe, like `curl … | jless`) as a collapsible \
+tree you move through with the arrow keys or Vim keys: Space folds, `/` searches, `yp` copies \
+a value's path (`.items[2].name`) and `yy` the value itself. Files ending in `.yaml` or \
+`.yml` open as YAML; for piped YAML use `jless --yaml`. Upstream only builds jless for \
+Linux on x86_64 (it needs glibc 2.34 or newer and the X11 libxcb libraries for copying, \
+which desktops have and minimal servers may lack) and for macOS. Elsewhere, install jless \
+with your package manager. There is no Windows version; the jq and yq plugins work there.
+"""
+publisher = "goatty"
+homepage = "https://jless.io"
+license = "MIT"
+keywords = ["json", "yaml", "viewer", "pager", "explore", "tree", "api"]
+
+[compat]
+goatty = ">=0.4.0"
+os = ["linux", "macos"]
+shells = ["zsh"]
+
+# jless 0.9.0 (July 2023) is the latest release. Upstream publishes no
+# checksums (the release predates GitHub's per-asset digests): these were
+# computed from the downloads. The Linux build is glibc-linked (no musl build)
+# and links libxcb, libxcb-render, libxcb-shape and libxcb-xfixes.
+[[package]]
+id = "jless"
+version = "0.9.0"
+bin = ["jless"]
+
+[[package.asset]]
+target = "x86_64-linux"
+url = "https://github.com/PaulJuliusMartinez/jless/releases/download/v0.9.0/jless-v0.9.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "a1e0eb63ef347adc649989ac5c7d2dc896df6d494622b953c86e3a248e733a93"
+size = 1136617
+format = "zip"
+
+[[package.asset]]
+target = "x86_64-macos"
+url = "https://github.com/PaulJuliusMartinez/jless/releases/download/v0.9.0/jless-v0.9.0-x86_64-apple-darwin.zip"
+sha256 = "8228d44b918af7e904a75df10f85dabf29cdedac17156d870c80968e6836b04f"
+size = 1002244
+format = "zip"
+
+[[package.asset]]
+target = "aarch64-macos"
+url = "https://github.com/PaulJuliusMartinez/jless/releases/download/v0.9.0/jless-v0.9.0-aarch64-apple-darwin.zip"
+sha256 = "1967568762e44d3a5a7b09211c55ff9680419878a5a7045876d2cc6870e40390"
+size = 1141884
+format = "zip"
+
+# --- Settings ----------------------------------------------------------------
+
+[[setting]]
+id = "mode"
+label = "Start in"
+help = "How jless first shows the data. Press `m` inside jless to switch."
+type = "choice"
+default = "data"
+group = "View"
+choices = [
+  { value = "data", label = "Data mode", arg = "", help = "Compact: no closing brackets, commas or quotes around keys." },
+  { value = "line", label = "Line mode", arg = "--mode=line", help = "Looks like the JSON itself: brackets, commas and quoted keys." },
+]
+
+[[setting]]
+id = "line_numbers"
+label = "Line numbers"
+help = "Numbers on the left. Relative numbers count from the selected line, handy for jumps like `5j`."
+type = "choice"
+default = "absolute"
+group = "View"
+choices = [
+  { value = "absolute", label = "Line numbers", arg = "" },
+  { value = "hybrid", label = "Relative, current line absolute", arg = "--relative-line-numbers", help = "Like Vim's `number` + `relativenumber`." },
+  { value = "relative", label = "Relative only", arg = "-Nr" },
+  { value = "off", label = "None", arg = "--no-line-numbers" },
+]
+
+[[setting]]
+id = "scrolloff"
+label = "Lines kept above and below the selection"
+help = "How close the selected line may get to the top or bottom edge before the view scrolls. A large number keeps it in the middle."
+type = "integer"
+default = 3
+min = 0
+max = 99
+arg = "--scrolloff={value}"
+group = "View"
+advanced = true
+
+# --- Aliases -----------------------------------------------------------------
+
+[[alias]]
+name = "jless"
+command = "jless"
+args = ["{args}"]
+description = "Run jless with your chosen view settings"
+
+# --- Palette commands --------------------------------------------------------
+
+[[command]]
+id = "view"
+title = "View a JSON or YAML file"
+keywords = ["json", "yaml", "yml", "open", "explore", "browse"]
+run = ["jless", "{file}"]
+
+[[command.input]]
+id = "file"
+label = "JSON or YAML file"
+type = "path"
+must_exist = true
+
+# --- Snippets ----------------------------------------------------------------
+
+[[snippet]]
+id = "url"
+title = "Explore JSON from a URL"
+description = "Downloads a JSON document (an API response, a release list…) and opens it in jless."
+tags = ["json", "jless"]
+keywords = ["curl", "api", "http", "response", "rest"]
+safety = "safe"
+line = "curl -fsSL {url} | jless"
+
+[[snippet.input]]
+id = "url"
+label = "URL"
+placeholder = "https://api.github.com/repos/PaulJuliusMartinez/jless/releases"
+
+[permissions]
+binaries = "jless is a program: goatty downloads its official release from GitHub (PaulJuliusMartinez/jless) and checks it against the pinned SHA-256."

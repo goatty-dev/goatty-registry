@@ -1,0 +1,126 @@
+schema = 1
+id = "pay-respects"
+name = "pay-respects"
+version = "1.0.0"
+summary = "Fix the command that just failed: type `f` and pick the corrected command"
+description = """
+pay-respects is a fast, maintained successor of thefuck. When a command fails (a typo like \
+`gti status`, a missing `sudo`, a wrong flag, a branch that has no upstream yet), type `f`: it \
+suggests fixed commands, you pick one with the arrow keys and Enter runs it. On zsh, \
+Ctrl+X Ctrl+X fixes the command you're typing in place, before you run it. To see the error, \
+pay-respects runs the failed command once more (stopped after 3 seconds), unless it can read \
+the error from a terminal multiplexer like tmux. Your own rules go in \
+`~/.config/pay-respects/rules/<command>.toml`.
+"""
+publisher = "goatty"
+homepage = "https://github.com/iffse/pay-respects"
+license = "AGPL-3.0-or-later"
+keywords = ["thefuck", "fix", "typo", "correct", "suggest", "mistake", "sudo", "f"]
+
+[compat]
+goatty = ">=0.4.0"
+os = ["linux", "macos", "windows"]
+shells = ["zsh", "powershell"]
+
+# Static musl builds on Linux. Each archive holds pay-respects and its two
+# modules, which it finds on PATH by name: runtime-rules (your own TOML rules)
+# and request-ai (AI fallback; turned off unless the `ai` setting is on).
+[[package]]
+id = "pay-respects"
+version = "0.9.0"
+bin = ["pay-respects", "_pay-respects-module-100-runtime-rules", "_pay-respects-fallback-100-request-ai"]
+
+[[package.asset]]
+target = "x86_64-linux"
+url = "https://github.com/iffse/pay-respects/releases/download/v0.9.0/pay-respects-0.9.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "8e174ce71ddbcd09492556d74c2b6bb2e867643ff26fd410a0fbdc9cfcdd5931"
+size = 2797684
+format = "tar.zst"
+
+[[package.asset]]
+target = "aarch64-linux"
+url = "https://github.com/iffse/pay-respects/releases/download/v0.9.0/pay-respects-0.9.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "5390927b46194b82982132b75d81f46bf3af016c394c1606537f9f6dd35bcf60"
+size = 2642375
+format = "tar.zst"
+
+[[package.asset]]
+target = "x86_64-macos"
+url = "https://github.com/iffse/pay-respects/releases/download/v0.9.0/pay-respects-0.9.0-x86_64-apple-darwin.tar.zst"
+sha256 = "0754726c1b504cfd471eaf3d0aad8ba763201902f0394ad774f65633712f95ac"
+size = 2496099
+format = "tar.zst"
+
+[[package.asset]]
+target = "aarch64-macos"
+url = "https://github.com/iffse/pay-respects/releases/download/v0.9.0/pay-respects-0.9.0-aarch64-apple-darwin.tar.zst"
+sha256 = "ba11712db3dac2d4548abf4747186751636962271fdcda44d078463dde47e158"
+size = 2363611
+format = "tar.zst"
+
+[[package.asset]]
+target = "x86_64-windows"
+url = "https://github.com/iffse/pay-respects/releases/download/v0.9.0/pay-respects-0.9.0-x86_64-pc-windows-msvc.zip"
+sha256 = "4d160ca51db1a3a116abef8eac66ae34465c7f007748c93c6877117a0461d7dd"
+size = 2684703
+format = "zip"
+
+[[package.asset]]
+target = "aarch64-windows"
+url = "https://github.com/iffse/pay-respects/releases/download/v0.9.0/pay-respects-0.9.0-aarch64-pc-windows-msvc.zip"
+sha256 = "bb89bd939fb13d233d071552c1da5b488be3a662e6c846c43023b795b183f161"
+size = 2510512
+format = "zip"
+
+# --- Settings ----------------------------------------------------------------
+
+[[setting]]
+id = "alias"
+label = "Command that fixes the last command"
+help = "What you type after a command failed."
+type = "choice"
+default = "f"
+group = "Fixing"
+choices = [
+  { value = "f", label = "f", help = "Press F to pay respects." },
+  { value = "fix", label = "fix" },
+  { value = "fuck", label = "fuck", help = "The command thefuck uses, if your fingers are used to it." },
+]
+
+[[setting]]
+id = "command_not_found"
+label = "Suggest a fix right away for unknown commands"
+help = "When you type a command that doesn't exist, pay-respects offers similar commands (or a package that installs it) at once, without typing `f`. Replaces your system's own command-not-found message."
+type = "bool"
+default = false
+group = "Fixing"
+shells = ["zsh"]
+
+[[setting]]
+id = "ai"
+label = "Ask an AI when no rule fits"
+help = "When pay-respects has no fix of its own, it sends the failed command and its error message to an AI service and shows its suggestion. It asks before the first request whether to use pay-respects' free proxy; set your own OpenAI-compatible API in `[module.request-ai]` of pay-respects' config.toml. AI suggestions can be wrong: read them before you run one."
+type = "bool"
+default = false
+group = "AI"
+
+# --- Environment -------------------------------------------------------------
+
+# The request-ai module's own off switch (any value turns it off).
+[[env]]
+name = "_PR_AI_DISABLE"
+value = "1"
+when = "!ai"
+
+# --- Shell code: pay-respects' own init --------------------------------------
+
+[zsh]
+init = "zsh/init.zsh"
+
+[powershell]
+init = "pwsh/init.ps1"
+
+[permissions]
+binaries = "pay-respects is a program: goatty downloads its official release from GitHub (iffse/pay-respects), with its runtime-rules and request-ai modules, and checks it against the pinned SHA-256."
+shell-code = "Runs `pay-respects zsh` or `pay-respects pwsh` with your chosen command name, which defines that command and binds Ctrl+X Ctrl+X (inline fix; PowerShell needs PSReadLine). On zsh, with the setting on, it also defines the command-not-found handler. Nothing runs until you type the command or the key."
+network = "Only with the AI setting on: when no rule fits, the request-ai module sends the failed command and its error message to pay-respects' proxy (after asking) or to the API you configured."
