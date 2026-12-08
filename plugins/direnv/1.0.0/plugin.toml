@@ -1,0 +1,255 @@
+schema = 1
+id = "direnv"
+name = "direnv"
+version = "1.0.0"
+summary = "Per-project environments: loads a folder's `.envrc` when you `cd` in and unloads it when you leave"
+description = """
+direnv gives each project its own environment variables. Put lines like `export API_URL=…`, \
+`dotenv`, `layout uv` or `use flake` (Nix) in a folder's `.envrc` and run `direnv allow` once: \
+the variables are set while you're in that folder or below it, and removed when you leave. \
+An `.envrc` only runs after you allowed it, and again only after you allowed each change. \
+goatty gives direnv its own configuration (the settings below); your \
+`~/.config/direnv/direnvrc` and `lib/*.sh` still load. If you keep your own \
+`~/.config/direnv/direnv.toml`, direnv reads that instead and the Messages, Loading and \
+Trust settings don't apply. On Windows, direnv needs PowerShell 7.2 or newer and Git for \
+Windows (it runs `.envrc` files with Git's bash).
+"""
+publisher = "goatty"
+homepage = "https://direnv.net"
+license = "MIT"
+keywords = ["envrc", "environment", "env", "dotenv", "venv", "nix", "flake", "project"]
+
+[compat]
+goatty = ">=0.4.0"
+os = ["linux", "macos", "windows"]
+shells = ["zsh", "powershell"]
+
+# Upstream publishes single static Go executables (no archives).
+[[package]]
+id = "direnv"
+version = "2.38.2"
+bin = ["direnv"]
+
+[[package.asset]]
+target = "x86_64-linux"
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.linux-amd64"
+sha256 = "148820a187930d36ca6a204504e5cdb30d8396cd1a97e64c3b3f10d793c11247"
+size = 8548514
+format = "binary"
+
+[[package.asset]]
+target = "aarch64-linux"
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.linux-arm64"
+sha256 = "ec2a32dbe2f19dd085bd9315a1b4ea88b55ec288aa7eabe8723490baf466cb23"
+size = 7930018
+format = "binary"
+
+[[package.asset]]
+target = "x86_64-macos"
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-amd64"
+sha256 = "91ad9ce96e156065ba2c751a7392ee748fa8e49b063e14d7203df6e957c212f9"
+size = 8711696
+format = "binary"
+
+[[package.asset]]
+target = "aarch64-macos"
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-arm64"
+sha256 = "30443c413e74614a53deb90234e9c97661b1041a0f4aca601ceb482a578ae8b6"
+size = 8106530
+format = "binary"
+
+[[package.asset]]
+target = "x86_64-windows"
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.windows-amd64.exe"
+sha256 = "62a6a16a3473b8e03c2cdc4e2099655bd4284f6da92122b96d78cdce724d4064"
+size = 8831488
+format = "binary"
+
+[[package.asset]]
+target = "aarch64-windows"
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.windows-arm64.exe"
+sha256 = "d764268f5090ef9fb3b0219c410feaaa00dc514454e47b40d179d207e7190d35"
+size = 8052736
+format = "binary"
+
+# --- Settings ----------------------------------------------------------------
+
+[[setting]]
+id = "messages"
+label = "Messages when an .envrc loads"
+help = "What direnv prints when it loads or unloads a folder's environment. Errors are always shown."
+type = "choice"
+default = "short"
+group = "Messages"
+choices = [
+  { value = "short", label = "Short", arg = "hide_env_diff = true", help = "One line saying which .envrc loaded, without the list of changed variables (with Nix that list fills the screen)." },
+  { value = "full", label = "Full", arg = "", help = "direnv's default: which .envrc loaded, and every variable it added, changed or removed." },
+  { value = "quiet", label = "Quiet", arg = "log_format = '-'", help = "Nothing, except errors." },
+]
+
+[[setting]]
+id = "warn_timeout"
+label = "Warn when loading takes longer than"
+help = "direnv says it's still working (Ctrl+C gives up) when an .envrc takes longer than this. Raise it if your projects build something on load, like a Nix flake. 0 turns the warning off."
+type = "integer"
+default = 5
+min = 0
+max = 600
+unit = "s"
+group = "Messages"
+advanced = true
+
+[[setting]]
+id = "load_dotenv"
+label = "Also load .env files"
+help = "Load a folder's `.env` file (KEY=value lines) like an `.envrc`, after you `direnv allow` it. When a folder has both, the `.envrc` wins."
+type = "bool"
+default = false
+group = "Loading"
+
+[[setting]]
+id = "nix_direnv"
+label = "Fast, cached Nix environments (nix-direnv)"
+help = "Makes `use flake` and `use nix` in an .envrc fast: the Nix environment is cached and protected from garbage collection, so entering a project takes milliseconds instead of re-evaluating Nix. Only when Nix is installed. direnv downloads nix-direnv 3.2.0 once from GitHub and checks it against a pinned SHA-256; if you already load a nix-direnv (Home Manager, NixOS), yours is used."
+type = "bool"
+default = false
+group = "Loading"
+os = ["linux", "macos"]
+
+[[setting]]
+id = "trusted_folders"
+label = "Trusted folders"
+help = "Every .envrc in these folders and their subfolders runs without `direnv allow`, including ones you didn't write. Only list folders where nobody else can add files (not a shared or cloned-from-strangers folder)."
+type = "list"
+default = []
+placeholder = "~/work"
+arg = "'{value}',"
+group = "Trust"
+advanced = true
+
+[[setting]]
+id = "bash_path"
+label = "bash to run .envrc files with"
+help = "direnv runs .envrc files with bash. goatty finds Git for Windows' bash on its own; set this for another one (MSYS2, Cygwin). Leave empty to let goatty look."
+type = "path"
+default = ""
+placeholder = "C:\\Program Files\\Git\\bin\\bash.exe"
+group = "Windows"
+advanced = true
+os = ["windows"]
+
+# --- Environment -------------------------------------------------------------
+
+# direnv's own variable for the bash it runs .envrc files with.
+[[env]]
+name = "DIRENV_BASH"
+value = "{bash_path}"
+os = ["windows"]
+
+# --- Config files ------------------------------------------------------------
+
+# Both files go into the plugin's folder; zsh/init.zsh and pwsh/init.ps1 point
+# DIRENV_CONFIG at it (unless you keep your own direnv.toml). Strings are TOML
+# literal strings, so Windows paths need no escaping.
+[[file]]
+name = "direnv.toml"
+format = "lines"
+lines = [
+  "# Generated by goatty from the direnv plugin's settings.",
+  "[global]",
+  "{messages.arg}",
+  "warn_timeout = '{warn_timeout}s'",
+  "load_dotenv = {load_dotenv}",
+  "",
+  "[whitelist]",
+  "prefix = [",
+  "{trusted_folders.arg}",
+  "]",
+]
+
+# DIRENV_CONFIG also moves direnvrc and lib/*.sh, so this loads yours first.
+[[file]]
+name = "direnvrc"
+format = "text"
+template = """
+# Generated by goatty. direnv runs this before each .envrc.
+
+# Your own direnv setup, loaded the way direnv would without goatty.
+_goatty_dir=$XDG_CONFIG_HOME
+[[ -n $_goatty_dir ]] || _goatty_dir=$HOME/.config
+_goatty_dir=$_goatty_dir/direnv
+for _goatty_lib in "$_goatty_dir"/lib/*.sh; do
+  [[ -f $_goatty_lib ]] || continue
+  source "$_goatty_lib"
+done
+if [[ -f $_goatty_dir/direnvrc ]]; then
+  source "$_goatty_dir/direnvrc"
+elif [[ -f $HOME/.direnvrc ]]; then
+  source "$HOME/.direnvrc"
+fi
+unset _goatty_dir _goatty_lib
+
+# nix-direnv, unless one is loaded already. direnv's fetchurl downloads it once
+# into its cache and refuses it if it doesn't match the hash.
+if [[ "{nix_direnv}" == true ]] && has nix && ! has nix_direnv_version; then
+  _goatty_nix_direnv=$(fetchurl "https://raw.githubusercontent.com/nix-community/nix-direnv/3.2.0/direnvrc" "sha256-hW6NC1JHue3IjZN3uDM6l6I2PMaauqd2D7hXYJ1Zfr4=") &&
+    source "$_goatty_nix_direnv"
+  unset _goatty_nix_direnv
+fi
+"""
+
+# --- Shell code: direnv's hook -----------------------------------------------
+
+[zsh]
+init = "zsh/init.zsh"
+
+[powershell]
+init = "pwsh/init.ps1"
+
+# --- Palette commands --------------------------------------------------------
+
+[[command]]
+id = "allow"
+title = "Allow this folder's .envrc"
+keywords = ["envrc", "trust", "permit", "enable", "load"]
+run = ["direnv", "allow"]
+
+[[command]]
+id = "deny"
+title = "Block this folder's .envrc"
+keywords = ["envrc", "deny", "revoke", "disable", "unload"]
+run = ["direnv", "deny"]
+
+[[command]]
+id = "edit"
+title = "Create or edit this folder's .envrc"
+keywords = ["envrc", "new", "open", "editor"]
+run = ["direnv", "edit", "."]
+
+# --- Snippets ----------------------------------------------------------------
+
+[[snippet]]
+id = "start"
+title = "Set up an .envrc in this folder"
+description = "Adds a common first line to this folder's .envrc and allows it, so it loads whenever you're here."
+tags = ["direnv", "envrc"]
+keywords = ["new envrc", "venv", "python", "nix", "flake", "dotenv", "project environment"]
+safety = "changes"
+line = "echo {what} >> .envrc && direnv allow"
+
+[[snippet.input]]
+id = "what"
+label = "What should it load?"
+type = "choice"
+default = "dotenv"
+choices = [
+  { value = "dotenv", label = "Variables from the .env file" },
+  { value = "layout uv", label = "The uv project's .venv (runs `uv sync`)" },
+  { value = "layout python3", label = "A Python virtualenv direnv creates in .direnv/" },
+  { value = "use flake", label = "The dev shell of this folder's Nix flake" },
+]
+
+[permissions]
+binaries = "direnv is a program: goatty downloads its official release from GitHub (direnv/direnv) and checks it against the pinned SHA-256."
+shell-code = "Runs `direnv hook zsh` (zsh) or, on PowerShell, runs `direnv export pwsh` before each prompt to load or unload the folder's allowed .envrc. Points DIRENV_CONFIG at goatty's generated configuration unless you have your own direnv.toml. On Windows it also finds Git for Windows' bash for direnv, and sets HOME to your profile folder when HOME isn't set (direnv keeps its list of allowed files there)."
+network = "Only with the nix-direnv setting on and Nix installed: direnv downloads nix-direnv's direnvrc once from raw.githubusercontent.com, checked against a pinned SHA-256, the first time an .envrc loads. What an .envrc itself downloads is up to the .envrc."
