@@ -1,0 +1,1096 @@
+schema = 1
+id = "open-by-type"
+name = "Open by type"
+version = "1.0.0"
+summary = "Type a file's name and press Enter to open it: text in a pager, images and documents in their app"
+description = """
+Type a file's name and press Enter, and goatty opens it with a sensible program. Text, Markdown, logs \
+and config files open in bat (or less), photos, videos, PDFs and office documents in the app your desktop \
+uses for them, and archives list what's inside. Each group can be turned off, and photos can be shown right \
+in the terminal instead. A file name followed by more words passes them on (`notes.md --plain`). The \
+desktop programs it hands files to (xdg-open on Linux, open on macOS, Invoke-Item on Windows) come with \
+your system; a group whose program is missing simply stays off. In zsh any command ending in one of these \
+extensions is treated this way, even if the file doesn't exist; in PowerShell only files that exist are, \
+and real commands always win."""
+publisher = "goatty"
+homepage = "https://github.com/goatty-dev/goatty-registry/tree/main/plugins/open-by-type"
+license = "EUPL-1.2"
+keywords = ["open", "files", "extension", "suffix", "alias", "xdg-open", "viewer", "pager"]
+category = "environment"
+
+[compat]
+# Needs [[suffix_alias]] (goatty#480) and requires.optional (goatty#519), both in 0.4.4.
+goatty = ">=0.4.4"
+os = ["linux", "macos", "windows"]
+shells = ["zsh", "powershell"]
+
+[requires]
+# bat is the default for text, installed along with this plugin.
+plugins = ["bat"]
+# Each one only switches on the entries that use it: the desktop openers are per OS,
+# the rest are only needed for the choices that name them.
+optional = ["bat", "less", "jless", "goattyd", "xdg-open", "open", "Invoke-Item", "tar", "unzip"]
+
+# --- Settings -------------------------------------------------------------------
+
+[[setting]]
+id = "text"
+label = "Text files"
+help = "Markdown, text, logs, JSON, YAML, TOML, CSV and config files. bat shows them with colors and line numbers and scrolls like less. less is plain (Linux and macOS only)."
+type = "choice"
+default = "bat"
+group = "Text"
+choices = [
+  { value = "bat", label = "Open in bat", help = "Colors, line numbers, and a pager for long files" },
+  { value = "less", label = "Open in less", help = "The plain pager (Linux and macOS)" },
+  { value = "off", label = "Don't open", help = "Typing a text file's name does what it did before" },
+]
+
+[[setting]]
+id = "jless"
+label = "Open JSON in jless"
+help = "Show .json files in jless, a viewer you can fold and search, instead of the text pager. Needs jless (the jless plugin or your package manager)."
+type = "bool"
+default = false
+group = "Text"
+os = ["linux", "macos"]
+
+[[setting]]
+id = "images"
+label = "Images"
+help = "PNG, JPEG, GIF, WebP, SVG and other pictures. \"In the terminal\" shows them right in goatty with icat; SVG, HEIC and AVIF still open in their app."
+type = "choice"
+default = "app"
+group = "Images and media"
+choices = [
+  { value = "app", label = "Open in their app", help = "The image viewer your desktop uses" },
+  { value = "terminal", label = "Show in the terminal", help = "goatty's icat draws the picture below the prompt" },
+  { value = "off", label = "Don't open" },
+]
+
+[[setting]]
+id = "media"
+label = "Videos and music"
+help = "MP4, MKV, WebM, MOV, MP3, FLAC, WAV, Ogg and similar files open in your desktop's player."
+type = "bool"
+default = true
+group = "Images and media"
+
+[[setting]]
+id = "documents"
+label = "Documents"
+help = "PDF, Word, Excel, PowerPoint, OpenDocument, RTF and EPUB files open in their app."
+type = "bool"
+default = true
+group = "Documents"
+
+[[setting]]
+id = "archives"
+label = "List archives"
+help = "Typing an archive's name lists what's inside without unpacking it (tar -tf; unzip -l for .zip on Linux). A .gz that isn't a tar archive just gets an error from tar."
+type = "bool"
+default = true
+group = "Documents"
+
+# --- Text -------------------------------------------------------------------
+
+[[suffix_alias]]
+ext = "md"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "markdown"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "txt"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "log"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "json"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "yaml"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "yml"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "toml"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "csv"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "tsv"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "ini"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "cfg"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "conf"
+command = "bat"
+args = ["--paging=always"]
+when = "text=bat"
+
+[[suffix_alias]]
+ext = "md"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "markdown"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "txt"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "log"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "json"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "yaml"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "yml"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "toml"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "csv"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "tsv"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "ini"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "cfg"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "conf"
+command = "less"
+when = "text=less"
+os = ["linux", "macos"]
+
+# Listed after the text entries, so it replaces them for .json when it's on.
+
+[[suffix_alias]]
+ext = "json"
+command = "jless"
+when = "jless"
+os = ["linux", "macos"]
+
+# --- Images -----------------------------------------------------------------
+
+[[suffix_alias]]
+ext = "png"
+command = "xdg-open"
+when = "images=app"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "jpg"
+command = "xdg-open"
+when = "images=app"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "jpeg"
+command = "xdg-open"
+when = "images=app"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "gif"
+command = "xdg-open"
+when = "images=app"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "webp"
+command = "xdg-open"
+when = "images=app"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "bmp"
+command = "xdg-open"
+when = "images=app"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "tif"
+command = "xdg-open"
+when = "images=app"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "tiff"
+command = "xdg-open"
+when = "images=app"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "ico"
+command = "xdg-open"
+when = "images=app"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "png"
+command = "open"
+when = "images=app"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "jpg"
+command = "open"
+when = "images=app"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "jpeg"
+command = "open"
+when = "images=app"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "gif"
+command = "open"
+when = "images=app"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "webp"
+command = "open"
+when = "images=app"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "bmp"
+command = "open"
+when = "images=app"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "tif"
+command = "open"
+when = "images=app"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "tiff"
+command = "open"
+when = "images=app"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "ico"
+command = "open"
+when = "images=app"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "png"
+command = "Invoke-Item"
+when = "images=app"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "jpg"
+command = "Invoke-Item"
+when = "images=app"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "jpeg"
+command = "Invoke-Item"
+when = "images=app"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "gif"
+command = "Invoke-Item"
+when = "images=app"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "webp"
+command = "Invoke-Item"
+when = "images=app"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "bmp"
+command = "Invoke-Item"
+when = "images=app"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "tif"
+command = "Invoke-Item"
+when = "images=app"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "tiff"
+command = "Invoke-Item"
+when = "images=app"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "ico"
+command = "Invoke-Item"
+when = "images=app"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "png"
+command = "goattyd"
+args = ["icat"]
+when = "images=terminal"
+
+[[suffix_alias]]
+ext = "jpg"
+command = "goattyd"
+args = ["icat"]
+when = "images=terminal"
+
+[[suffix_alias]]
+ext = "jpeg"
+command = "goattyd"
+args = ["icat"]
+when = "images=terminal"
+
+[[suffix_alias]]
+ext = "gif"
+command = "goattyd"
+args = ["icat"]
+when = "images=terminal"
+
+[[suffix_alias]]
+ext = "webp"
+command = "goattyd"
+args = ["icat"]
+when = "images=terminal"
+
+[[suffix_alias]]
+ext = "bmp"
+command = "goattyd"
+args = ["icat"]
+when = "images=terminal"
+
+[[suffix_alias]]
+ext = "tif"
+command = "goattyd"
+args = ["icat"]
+when = "images=terminal"
+
+[[suffix_alias]]
+ext = "tiff"
+command = "goattyd"
+args = ["icat"]
+when = "images=terminal"
+
+[[suffix_alias]]
+ext = "ico"
+command = "goattyd"
+args = ["icat"]
+when = "images=terminal"
+
+# icat can't draw these, so they open in their app either way.
+
+[[suffix_alias]]
+ext = "svg"
+command = "xdg-open"
+when = "images!=off"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "heic"
+command = "xdg-open"
+when = "images!=off"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "avif"
+command = "xdg-open"
+when = "images!=off"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "svg"
+command = "open"
+when = "images!=off"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "heic"
+command = "open"
+when = "images!=off"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "avif"
+command = "open"
+when = "images!=off"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "svg"
+command = "Invoke-Item"
+when = "images!=off"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "heic"
+command = "Invoke-Item"
+when = "images!=off"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "avif"
+command = "Invoke-Item"
+when = "images!=off"
+os = ["windows"]
+
+# --- Videos and music -------------------------------------------------------
+
+[[suffix_alias]]
+ext = "mp4"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "mkv"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "webm"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "mov"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "avi"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "m4v"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "mp3"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "flac"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "wav"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "ogg"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "oga"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "opus"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "m4a"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "aac"
+command = "xdg-open"
+when = "media"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "mp4"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "mkv"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "webm"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "mov"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "avi"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "m4v"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "mp3"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "flac"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "wav"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "ogg"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "oga"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "opus"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "m4a"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "aac"
+command = "open"
+when = "media"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "mp4"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "mkv"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "webm"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "mov"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "avi"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "m4v"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "mp3"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "flac"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "wav"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "ogg"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "oga"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "opus"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "m4a"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "aac"
+command = "Invoke-Item"
+when = "media"
+os = ["windows"]
+
+# --- Documents --------------------------------------------------------------
+
+[[suffix_alias]]
+ext = "pdf"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "doc"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "docx"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "xls"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "xlsx"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "ppt"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "pptx"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "odt"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "ods"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "odp"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "rtf"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "epub"
+command = "xdg-open"
+when = "documents"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "pdf"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "doc"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "docx"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "xls"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "xlsx"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "ppt"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "pptx"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "odt"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "ods"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "odp"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "rtf"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "epub"
+command = "open"
+when = "documents"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "pdf"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "doc"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "docx"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "xls"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "xlsx"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "ppt"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "pptx"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "odt"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "ods"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "odp"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "rtf"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "epub"
+command = "Invoke-Item"
+when = "documents"
+os = ["windows"]
+
+# --- Archives ---------------------------------------------------------------
+
+# GNU tar on Linux can't read zip; bsdtar (macOS, Windows 10+ tar.exe) can.
+
+[[suffix_alias]]
+ext = "zip"
+command = "unzip"
+args = ["-l"]
+when = "archives"
+os = ["linux"]
+
+[[suffix_alias]]
+ext = "zip"
+command = "tar"
+args = ["-tf"]
+when = "archives"
+os = ["macos"]
+
+[[suffix_alias]]
+ext = "tar"
+command = "tar"
+args = ["-tf"]
+when = "archives"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "tgz"
+command = "tar"
+args = ["-tf"]
+when = "archives"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "gz"
+command = "tar"
+args = ["-tf"]
+when = "archives"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "xz"
+command = "tar"
+args = ["-tf"]
+when = "archives"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "bz2"
+command = "tar"
+args = ["-tf"]
+when = "archives"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "zst"
+command = "tar"
+args = ["-tf"]
+when = "archives"
+os = ["linux", "macos"]
+
+[[suffix_alias]]
+ext = "zip"
+command = "tar"
+args = ["-tf"]
+when = "archives"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "tar"
+command = "tar"
+args = ["-tf"]
+when = "archives"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "tgz"
+command = "tar"
+args = ["-tf"]
+when = "archives"
+os = ["windows"]
+
+[[suffix_alias]]
+ext = "gz"
+command = "tar"
+args = ["-tf"]
+when = "archives"
+os = ["windows"]
+
+[permissions]
+aliases = "Typing a file's name with one of these extensions runs the program for it (bat, less, jless, icat, tar, unzip, or your desktop's opener), with the file name after it."
