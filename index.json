@@ -1,9 +1,9 @@
 {
   "format": 1,
   "registry": "official",
-  "sequence": 10,
-  "generated": 1796501846,
-  "expires": 1804277846,
+  "sequence": 11,
+  "generated": 1796765508,
+  "expires": 1804541508,
   "plugins": {
     "atuin": {
       "name": "Atuin",
@@ -433,6 +433,60 @@
             "aarch64-linux",
             "aarch64-macos",
             "x86_64-linux",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        }
+      }
+    },
+    "direnv": {
+      "name": "direnv",
+      "summary": "Per-project environments: loads a folder's `.envrc` when you `cd` in and unloads it when you leave",
+      "publisher": "goatty",
+      "category": "environment",
+      "keywords": [
+        "envrc",
+        "environment",
+        "env",
+        "dotenv",
+        "venv",
+        "nix",
+        "flake",
+        "project"
+      ],
+      "homepage": "https://direnv.net",
+      "versions": {
+        "1.0.0": {
+          "files": {
+            "plugin.toml": "2909544c8a159f558791ad924d2041e392e5a3a102336da987dd5359a4e71791",
+            "pwsh/init.ps1": "b19b0df57d3df26714d4006b040dbe8d37ed2600f35a57676fa38793d532d502",
+            "zsh/init.zsh": "a6886bb178c6bf75ae301d9f569a603b839e9bd7a5894e5ade5c8af6b65f2777"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "network",
+            "env",
+            "config-files",
+            "commands",
+            "snippets"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
             "x86_64-windows"
           ],
           "goatty": ">=0.4.0",
@@ -1229,6 +1283,49 @@
         }
       }
     },
+    "jless": {
+      "name": "jless",
+      "summary": "Interactive JSON and YAML viewer: fold, search and copy with Vim-style keys",
+      "publisher": "goatty",
+      "category": "environment",
+      "keywords": [
+        "json",
+        "yaml",
+        "viewer",
+        "pager",
+        "explore",
+        "tree",
+        "api"
+      ],
+      "homepage": "https://jless.io",
+      "versions": {
+        "1.0.0": {
+          "files": {
+            "plugin.toml": "8f29cc657f90df20fc22b83e138ced0d0331254c8980ec2ff7389efa46b0a8b3"
+          },
+          "permissions": [
+            "binaries",
+            "aliases",
+            "commands",
+            "snippets"
+          ],
+          "targets": [
+            "aarch64-macos",
+            "x86_64-linux",
+            "x86_64-macos"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "shells": [
+            "zsh"
+          ]
+        }
+      }
+    },
     "jq": {
       "name": "jq",
       "summary": "Command-line JSON processor: pretty-print, filter, and transform JSON",
@@ -1364,6 +1461,38 @@
             "x86_64-windows"
           ],
           "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "8b545d13ebfdfbe3029c5fd797dd83ba7ba72706ef6de7baf7da68d93a0d6a02"
+          },
+          "permissions": [
+            "binaries",
+            "aliases",
+            "env",
+            "commands",
+            "snippets",
+            "snippet-sources"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.4",
           "yanked": false,
           "os": [
             "linux",
@@ -1594,6 +1723,96 @@
             "binaries",
             "shell-code",
             "aliases",
+            "env"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        }
+      }
+    },
+    "open-by-type": {
+      "name": "Open by type",
+      "summary": "Type a file's name and press Enter to open it: text in a pager, images and documents in their app",
+      "publisher": "goatty",
+      "category": "environment",
+      "keywords": [
+        "open",
+        "files",
+        "extension",
+        "suffix",
+        "alias",
+        "xdg-open",
+        "viewer",
+        "pager"
+      ],
+      "homepage": "https://github.com/goatty-dev/goatty-registry/tree/main/plugins/open-by-type",
+      "versions": {
+        "1.0.0": {
+          "files": {
+            "plugin.toml": "742c98050175d26aa6ec84c8dc7dd63f03ff9413eb998e6db03ff89f9e3ca88a"
+          },
+          "permissions": [
+            "aliases"
+          ],
+          "targets": [],
+          "goatty": ">=0.4.4",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        }
+      }
+    },
+    "pay-respects": {
+      "name": "pay-respects",
+      "summary": "Fix the command that just failed: type `f` and pick the corrected command",
+      "publisher": "goatty",
+      "category": "environment",
+      "keywords": [
+        "thefuck",
+        "fix",
+        "typo",
+        "correct",
+        "suggest",
+        "mistake",
+        "sudo",
+        "f"
+      ],
+      "homepage": "https://github.com/iffse/pay-respects",
+      "versions": {
+        "1.0.0": {
+          "files": {
+            "plugin.toml": "ba0f8230fc78cdc39edd655f76745ceb603a3499c9db99c3979317291ac114b7",
+            "pwsh/init.ps1": "f330b405cb6e06eab18a16282cf3a9a86677cac06a93614b11350ddc31c7d5be",
+            "zsh/init.zsh": "ee0bb877212ab161d8a0c678a0f7f8f093408dab6bba6f5b320c7623ee2ee663"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "network",
             "env"
           ],
           "targets": [
@@ -2082,6 +2301,39 @@
           },
           "permissions": [
             "binaries",
+            "network",
+            "env",
+            "snippets"
+          ],
+          "targets": [
+            "aarch64-linux",
+            "aarch64-macos",
+            "aarch64-windows",
+            "x86_64-linux",
+            "x86_64-macos",
+            "x86_64-windows"
+          ],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.2.0": {
+          "files": {
+            "plugin.toml": "ff0c6968db49c4f41d665a8c3d86b67d11632e724d3896dc8788b8ca2b09e7cd",
+            "pwsh/init.ps1": "f4370d555b85e9b7ad418fc53fab92f9b6e2848da88feef59bdfa87c5cc2032e",
+            "zsh/init.zsh": "237df6b983dcef848f3f17eab4886872b695679956091dcd6050bf59ed741fd0"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
             "network",
             "env",
             "snippets"
