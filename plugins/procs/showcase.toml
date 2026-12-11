@@ -1,0 +1,15 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "system"
+
+[[example]]
+type = "psx backupd"
+does = "processes matching a word, with readable columns"
+output = """
+ <bright-white>PID:▲ </bright-white> <bright-white>User </bright-white> <bright-white>│</bright-white> <bright-white>TTY</bright-white> <bright-white>CPU</bright-white> <bright-white>MEM</bright-white> <bright-white>CPU Time</bright-white> <bright-white>│</bright-white> <bright-white>Command</bright-white>
+              <bright-white>│</bright-white>     <bright-white>[%]</bright-white> <bright-white>[%]</bright-white>          <bright-white>│</bright-white>
+ <bright-yellow>169376</bright-yellow> <bright-green>goat</bright-green> <white>│</white>     <bright-blue>0.0</bright-blue> <bright-blue>0.0</bright-blue> <bright-cyan>00:00:00</bright-cyan> <white>│</white> <bright-white>backupd 900</bright-white>
+ <bright-yellow>169377</bright-yellow> <bright-green>goat</bright-green> <white>│</white>     <bright-blue>0.0</bright-blue> <bright-blue>0.0</bright-blue> <bright-cyan>00:00:00</bright-cyan> <white>│</white> <bright-white>backupd 901</bright-white>
+"""

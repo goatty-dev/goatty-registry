@@ -1,0 +1,9 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "shell"
+
+[[example]]
+type = "Get-Content log.txt | head -n 5"
+does = "head, grep, find and xargs work in PowerShell on Windows"

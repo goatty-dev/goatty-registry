@@ -1,0 +1,13 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "system"
+
+[[example]]
+type = "dps"
+does = "running containers (docker ps)"
+
+[[example]]
+type = "dcupd"
+does = "start the project's services in the background (docker compose up -d)"

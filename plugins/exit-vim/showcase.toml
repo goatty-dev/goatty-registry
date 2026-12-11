@@ -1,0 +1,9 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "shell"
+
+[[example]]
+keys = "Ctrl+Shift+P"
+does = "palette, while Vim runs: Exit Vim, then Save and quit"

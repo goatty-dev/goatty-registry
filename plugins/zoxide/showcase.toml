@@ -1,0 +1,13 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "shell"
+
+[[example]]
+type = "z hel"
+does = "jumps to the folder you use most that matches, like ~/code/hello"
+
+[[example]]
+type = "zi"
+does = "pick one of your frequent folders from a list"

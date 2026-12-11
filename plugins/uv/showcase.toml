@@ -1,0 +1,26 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "languages"
+
+[[example]]
+type = "uv init"
+does = "a new Python project with pyproject.toml, in this folder"
+output = """
+Initialized project `<cyan>weather</cyan>`
+"""
+
+[[example]]
+type = "uv add httpx"
+does = "adds a package, locks it and installs it into .venv"
+output = """
+Using CPython 3.14.10 interpreter at: <cyan>/usr/bin/python3.14</cyan>
+Creating virtual environment at: <cyan>.venv</cyan>
+<dim>Resolved </dim><b><dim>8 packages</dim></b> <dim>in 265ms</dim>
+<dim>Prepared </dim><b><dim>8 packages</dim></b> <dim>in 559ms</dim>
+<dim>Installed </dim><b><dim>8 packages</dim></b> <dim>in 2ms</dim>
+ <green>+</green> <b>anyio</b><dim>==4.16.0</dim>
+ <green>+</green> <b>certifi</b><dim>==2026.11.20</dim>
+ <green>+</green> <b>h11</b><dim>==0.16.0</dim>
+"""

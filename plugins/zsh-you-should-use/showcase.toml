@@ -1,0 +1,15 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "shell"
+
+[[example]]
+type = "git status --short"
+does = "reminds you of the alias you already have for it"
+output = """
+<yellow><b>Found existing alias for </b></yellow><magenta><b>"git status --short"</b></magenta><yellow><b>. You should use: </b></yellow><magenta><b>"gst"</b></magenta>
+ <red>M</red> Cargo.toml
+ <red>M</red> src/main.rs
+<red>??</red> NOTES.md
+"""

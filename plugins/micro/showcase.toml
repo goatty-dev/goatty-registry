@@ -1,0 +1,9 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "files"
+
+[[example]]
+type = "micro notes.md"
+does = "edit with the usual keys: Ctrl+S saves, Ctrl+Q quits"

@@ -1,0 +1,20 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "files"
+
+[[example]]
+type = "fd main"
+does = "find files and folders by name, skipping .gitignore'd ones"
+output = """
+<bright-cyan>src/</bright-cyan><cyan>main.rs</cyan>
+"""
+
+[[example]]
+type = "fd -e rs"
+does = "every file with an extension"
+output = """
+<bright-cyan>src/</bright-cyan><cyan>lib.rs</cyan>
+<bright-cyan>src/</bright-cyan><cyan>main.rs</cyan>
+"""

@@ -13,6 +13,14 @@ if [ -n "$need" ] && [ "$(printf '%s\n%s\n' "$need" "$have" | sort -V | head -n 
   echo "  cargo install --git https://github.com/goatty-dev/goatty --locked goatty-plugin" >&2
   exit 1
 fi
+# An older goatty-plugin ignores showcase.toml files and would publish an
+# index without them, dropping every plugin's showcase from the galleries.
+if ls plugins/*/showcase.toml >/dev/null 2>&1 && ! goatty-plugin showcase --help >/dev/null 2>&1; then
+  echo "goatty-plugin $have doesn't know showcase.toml files. Update it:" >&2
+  echo "  cargo install --git https://github.com/goatty-dev/goatty --locked goatty-plugin" >&2
+  exit 1
+fi
+goatty-plugin showcase check plugins/*/showcase.toml >/dev/null || { goatty-plugin showcase check plugins/*/showcase.toml; exit 1; }
 for dir in plugins/*/*/; do
   goatty-plugin validate "$dir" >/dev/null || { goatty-plugin validate "$dir"; exit 1; }
 done

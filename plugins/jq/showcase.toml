@@ -1,0 +1,21 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "data"
+
+[[example]]
+type = "jq .version package.json"
+does = "pick one field"
+output = """
+<green>"1.4.2"</green>
+"""
+
+[[example]]
+type = "jq .dependencies package.json"
+does = "pretty-print part of a JSON file, in color"
+output = """
+<b>{</b>
+  <blue><b>"express"</b></blue><b>:</b> <green>"^5.1.0"</green>
+<b>}</b>
+"""

@@ -1,0 +1,22 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "git"
+
+[[example]]
+keys = "Ctrl+Shift+P"
+does = "palette: check out a pull request, picked from the list"
+
+[[example]]
+type = "gh pr list --limit 4"
+does = "this repository's open pull requests"
+output = """
+Showing 4 of 7 open pull requests in goatty-dev/goatty
+
+<white><dim><u>ID  </u></dim></white>  <white><dim><u>TITLE                       </u></dim></white>  <white><dim><u>BRANCH                   </u></dim></white>  <white><dim><u>CREATED AT</u></dim></white>
+<green>#543</green>  feat(settings): one Envir...  <cyan>feat/settings-environment</cyan>  <bright-black>about 3 hours ago</bright-black>
+<green>#542</green>  feat(settings): say when ...  <cyan>feat/settings-commands   </cyan>  <bright-black>about 4 hours ago</bright-black>
+<green>#541</green>  feat(settings): themes yo...  <cyan>feat/settings-themes     </cyan>  <bright-black>about 4 hours ago</bright-black>
+<green>#540</green>  feat(settings): machine s...  <cyan>feat/settings-host-scope </cyan>  <bright-black>about 4 hours ago</bright-black>
+"""

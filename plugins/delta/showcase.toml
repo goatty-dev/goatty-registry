@@ -1,0 +1,9 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "git"
+
+[[example]]
+type = "git diff | delta"
+does = "a diff with syntax highlighting and changed words marked"

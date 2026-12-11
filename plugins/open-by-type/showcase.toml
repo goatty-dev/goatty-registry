@@ -1,0 +1,13 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "files"
+
+[[example]]
+type = "README.md"
+does = "a file name alone opens it: text in bat"
+
+[[example]]
+type = "photo.jpg"
+does = "images, PDFs and videos open in their app"

@@ -1,0 +1,22 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "shell"
+
+[[example]]
+type = "gti status"
+fails = true
+output = """
+zsh: command not found: gti
+"""
+
+[[example]]
+type = "f"
+does = "pick the fix, Enter runs it"
+output = """
+<blue><b>2 suggestion(s) found</b></blue>
+<blue>[↑/↓/j/k]</blue> <green>[Enter]</green> <red>[ESC]</red> <blue>[e]</blue> <blue>Edit</blue>
+<blue><b>&gt; 1) </b></blue><red><b>git</b></red> <blue>status</blue>
+<blue>  2) </blue><b>gtf</b> status
+"""
