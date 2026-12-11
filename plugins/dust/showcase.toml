@@ -1,0 +1,18 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "files"
+
+[[example]]
+type = "dust -n 6"
+does = "the biggest folders and files, as bars"
+output = """
+8.0Ki   ┌── <blue><b>src                  </b></blue>│██                                      │   4%
+8.0Ki   │ ┌── <blue><b>logs               </b></blue>│██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░        │   4%
+ 52Ki   │ ├── <blue><b>objects            </b></blue>│███████████░░░░░░░░░░░░░░░░░░░░░        │  28%
+<red>8.0Ki</red>   │ │ ┌── <green><b>pre-rebase.sample</b></green>│██▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░        │   4%
+<red> 64Ki</red>   │ ├─┴ <blue><b>hooks              </b></blue>│██████████████░░░░░░░░░░░░░░░░░░        │  34%
+<red>152Ki</red>   ├─┴ <blue><b>.git                 </b></blue>│████████████████████████████████        │  81%
+<red>188Ki</red> ┌─┴ <blue><b>.                      </b></blue>│███████████████████████████████████████ │ 100%
+"""

@@ -27,6 +27,8 @@ jobs:
             goatty-plugin validate "$dir" || status=1
           done
           exit $status
+      - name: Check every showcase
+        run: goatty-plugin showcase check plugins/*/showcase.toml
       - name: Check every download against its sha256
         run: goatty-plugin check-downloads plugins/*/*/
       - name: Verify the committed index's signature and files

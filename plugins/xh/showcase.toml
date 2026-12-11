@@ -1,0 +1,19 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "data"
+
+[[example]]
+type = "xh httpbin.org/json"
+does = "colored headers, then the pretty-printed body"
+output = """
+<blue>HTTP</blue>/<blue>1.1</blue> <blue>200</blue> <cyan>OK</cyan>
+<cyan>Access-Control-Allow-Credentials</cyan>: true
+<cyan>Access-Control-Allow-Origin</cyan>: *
+<cyan>Access-Control-Expose-Headers</cyan>: Retry-After, RateLimit, RateLimit-Policy, WWW-Aut
+<cyan>Content-Length</cyan>: 429
+<cyan>Content-Type</cyan>: application/json
+<cyan>Date</cyan>: Fri, 11 Dec 2026 07:51:06 GMT
+<cyan>X-Content-Type-Options</cyan>: nosniff
+"""

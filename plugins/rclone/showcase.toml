@@ -1,0 +1,17 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "data"
+
+[[example]]
+type = "rclone size Pictures"
+does = "file count and total size of a folder or a remote path"
+output = """
+Total objects: 2
+Total size: 14 MiB (14680064 Byte)
+"""
+
+[[example]]
+type = "rclone copy Pictures drive:Pictures"
+does = "copy to Google Drive, S3, SFTP or 70 other kinds of remote"

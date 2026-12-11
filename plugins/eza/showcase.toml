@@ -1,0 +1,31 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "files"
+
+[[example]]
+type = "ll"
+does = "long listing with each file's git status"
+output = """
+<blue><b>d</b></blue><yellow><b>r</b></yellow><red><b>w</b></red><green><b>x</b></green><yellow>r</yellow><bright-black><b>-</b></bright-black><green>x</green><yellow>r</yellow><bright-black><b>-</b></bright-black><green>x</green>   <bright-black><b>-</b></bright-black> <yellow><b>goat</b></yellow> <blue> 7 Nov 14:03</blue> <bright-black><b>-</b></bright-black><blue>M</blue> <blue>󰣞 </blue><blue><b>src</b></blue>
+.<yellow><b>r</b></yellow><red><b>w</b></red><bright-black><b>-</b></bright-black><yellow>r</yellow><bright-black><b>--</b></bright-black><yellow>r</yellow><bright-black><b>--</b></bright-black> <green>125</green> <yellow><b>goat</b></yellow> <blue> 7 Nov 14:03</blue> <bright-black><b>-</b></bright-black><blue>M</blue> <yellow> </yellow><yellow><b><u>Cargo.toml</u></b></yellow>
+.<yellow><b>r</b></yellow><red><b>w</b></red><bright-black><b>-</b></bright-black><yellow>r</yellow><bright-black><b>--</b></bright-black><yellow>r</yellow><bright-black><b>--</b></bright-black>  <green>96</green> <yellow><b>goat</b></yellow> <blue> 7 Nov 14:03</blue> <bright-black><b>--</b></bright-black> <yellow> </yellow><yellow><b><u>justfile</u></b></yellow>
+.<yellow><b>r</b></yellow><red><b>w</b></red><bright-black><b>-</b></bright-black><yellow>r</yellow><bright-black><b>--</b></bright-black><yellow>r</yellow><bright-black><b>--</b></bright-black>   <green>8</green> <yellow><b>goat</b></yellow> <blue> 7 Nov 14:03</blue> <bright-black><b>-</b></bright-black><green>N</green>  NOTES.md
+.<yellow><b>r</b></yellow><red><b>w</b></red><bright-black><b>-</b></bright-black><yellow>r</yellow><bright-black><b>--</b></bright-black><yellow>r</yellow><bright-black><b>--</b></bright-black> <green>130</green> <yellow><b>goat</b></yellow> <blue> 7 Nov 14:03</blue> <bright-black><b>--</b></bright-black> <yellow> </yellow><yellow><b><u>package.json</u></b></yellow>
+.<yellow><b>r</b></yellow><red><b>w</b></red><bright-black><b>-</b></bright-black><yellow>r</yellow><bright-black><b>--</b></bright-black><yellow>r</yellow><bright-black><b>--</b></bright-black>  <green>33</green> <yellow><b>goat</b></yellow> <blue> 6 Nov 09:12</blue> <bright-black><b>--</b></bright-black> <yellow>󰂺 </yellow><yellow><b><u>README.md</u></b></yellow>
+"""
+
+[[example]]
+type = "lt"
+does = "the current folder as a tree, two levels deep"
+output = """
+<blue> </blue><blue><b>.</b></blue>
+<bright-black><b>├── </b></bright-black><blue>󰣞 </blue><blue><b>src</b></blue>
+<bright-black><b>│   ├── </b></bright-black><yellow> </yellow><yellow><b>lib.rs</b></yellow>
+<bright-black><b>│   └── </b></bright-black><yellow> </yellow><yellow><b>main.rs</b></yellow>
+<bright-black><b>├── </b></bright-black><yellow> </yellow><yellow><b><u>Cargo.toml</u></b></yellow>
+<bright-black><b>├── </b></bright-black><yellow> </yellow><yellow><b><u>justfile</u></b></yellow>
+<bright-black><b>├── </b></bright-black> NOTES.md
+<bright-black><b>├── </b></bright-black><yellow> </yellow><yellow><b><u>package.json</u></b></yellow>
+"""

@@ -1,0 +1,19 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "files"
+
+[[example]]
+type = "bat src/main.rs"
+does = "the file with syntax highlighting, line numbers and git changes"
+output = """
+───────┬────────────────────────────────────────────────────────────────────────
+       │ File: <b>src/main.rs</b>
+───────┼────────────────────────────────────────────────────────────────────────
+   1   │ <magenta>use</magenta> hello::greet;
+   2   │
+   3   │ <magenta>fn</magenta> <blue>main</blue>() {
+   4   │     <green>// TODO: read the name from the command line</green>
+   5 <yellow>~</yellow> │     println!(<green>"</green><yellow>{}</yellow><green>"</green>, <cyan>greet</cyan>(<green>"goatty"</green>));
+"""

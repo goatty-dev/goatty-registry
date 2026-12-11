@@ -1,0 +1,27 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "files"
+
+[[example]]
+type = "rg TODO"
+does = "every line that mentions TODO, by file"
+output = """
+<magenta>src/main.rs</magenta>
+<green>4</green>:    // <red><b>TODO</b></red>: read the name from the command line
+
+<magenta>src/lib.rs</magenta>
+<green>6</green>:// <red><b>TODO</b></red>: a test for greet
+"""
+
+[[example]]
+type = "rgi todo"
+does = "the same search, ignoring case"
+output = """
+<magenta>src/main.rs</magenta>
+<green>4</green>:    // <red><b>TODO</b></red>: read the name from the command line
+
+<magenta>src/lib.rs</magenta>
+<green>6</green>:// <red><b>TODO</b></red>: a test for greet
+"""

@@ -1,0 +1,9 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "system"
+
+[[example]]
+type = "btop"
+does = "CPU, memory, disks, network and processes on one screen"

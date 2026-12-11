@@ -1,0 +1,18 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "git"
+
+[[example]]
+type = "just --list"
+does = "this project's recipes with their comments"
+output = """
+Available recipes:
+    build <blue>#</blue> <blue>Build a release binary</blue>
+    test  <blue>#</blue> <blue>Run the tests</blue>
+"""
+
+[[example]]
+keys = "Ctrl+Shift+P"
+does = "palette: run a just recipe, picked from the list"

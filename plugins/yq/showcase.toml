@@ -1,0 +1,15 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "data"
+
+[[example]]
+type = "yq '.jobs.test' .github/workflows/ci.yml"
+does = "pick part of a YAML file"
+output = """
+<cyan>runs-on</cyan>:<green> ubuntu-latest</green>
+<cyan>steps</cyan>:
+  -<cyan> uses</cyan>:<green> actions/checkout@v4</green>
+  -<cyan> run</cyan>:<green> cargo test</green>
+"""

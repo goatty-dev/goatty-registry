@@ -1,0 +1,12 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "git"
+
+[[example]]
+type = "cd api"
+does = "loads the folder's .envrc; leaving it unloads it again"
+output = """
+direnv: loading ~/code/api/.envrc
+"""

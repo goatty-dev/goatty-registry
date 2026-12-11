@@ -30,6 +30,7 @@ A plugin is a reviewed, declarative `plugin.toml`: which program to download (pi
 ```
 registry.toml                 name, trusted signing keys, yanked versions
 plugins/<id>/<version>/       one plugin version: plugin.toml (+ zsh/ files)
+plugins/<id>/showcase.toml    how the galleries show it: section and examples (not versioned, see CONTRIBUTING.md#3-showcase)
 index.json                    generated: every plugin version and the sha256 of each of its files
 index.json.sig                Ed25519 signature over index.json, made offline by a maintainer
 ```
@@ -40,7 +41,7 @@ Published versions are never edited. A change is a new version directory.
 
 1. goatty ships the registry's public key (`registry.toml` → `keys`).
 2. It downloads this repository's `main` branch as a tarball and checks `index.json.sig` against that key. A bad or missing signature, or an index older than one it has seen (`sequence`), is refused.
-3. `index.json` pins every file of every plugin by sha256. Files not in the signed index are ignored.
+3. `index.json` pins every file of every plugin by sha256, showcases included. Files not in the signed index are ignored.
 4. Each `plugin.toml` pins every download by sha256. goatty checks it before unpacking anything.
 5. Before installing, goatty shows the user what the plugin will do: downloads, programs on `PATH`, aliases, environment variables, and the full text of any shell code. The user approves that exact plan; if anything changes in between, the install is refused.
 

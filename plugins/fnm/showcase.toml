@@ -1,0 +1,12 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "languages"
+
+[[example]]
+type = "cd web"
+does = "switches to the Node.js version the project's .nvmrc asks for"
+output = """
+Using Node <cyan>v22.23.2</cyan>
+"""

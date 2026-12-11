@@ -25,6 +25,17 @@ Every plugin version is reviewed before it's signed into the index. The signatur
 - [ ] Choices are preferred over free text; free text never ends up in shell code (goatty quotes values, but the tool still has to accept them).
 - [ ] Defaults are sensible; `goatty-plugin render` output was read.
 
+## Showcase
+
+`plugins/<id>/showcase.toml` describes; the plan decides. Review it like aliases: run the examples yourself.
+
+- [ ] `group` fits: where would someone look for this tool?
+- [ ] Output comes from really running the tool with the plugin's default settings (ideally `goatty-plugin showcase capture`), trimmed but not otherwise edited. Colors match what the tool prints.
+- [ ] `does` describes, it doesn't sell: "long listing with git status", not "the best ls ever". No superlatives, no comparisons with other tools.
+- [ ] No personal data in the output: user names, host names, home paths, tokens, e-mail addresses, IP addresses (other than the documentation ranges 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24, 2001:db8::/32).
+- [ ] Every command, alias and key it shows exists in the plugin's newest version with its default settings (an alias behind a setting that's off by default doesn't count).
+- [ ] `goatty-plugin showcase preview` looks right.
+
 ## Publish
 
 - [ ] `scripts/publish.sh <key>` (validate, check downloads, rebuild, sign), commit, push.

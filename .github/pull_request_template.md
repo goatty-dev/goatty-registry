@@ -11,4 +11,5 @@
 - [ ] Tried it with `goattyd plugin install --path plugins/<id>/<version>`
 - [ ] Every setting has help text a newcomer understands
 - [ ] Shell code (if any) is minimal and explained in `[permissions]`
+- [ ] Added or updated `plugins/<id>/showcase.toml` with real output (`goatty-plugin showcase capture`), and `goatty-plugin showcase check` passes
 - [ ] I didn't touch `index.json` / `index.json.sig`

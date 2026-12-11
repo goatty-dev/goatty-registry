@@ -1,0 +1,23 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "shell"
+
+[[example]]
+type = "tldr tar"
+does = "the common ways to use a command, by example"
+output = """
+  Archiving utility.
+  Often combined with a compression method, such as `gzip` or `bzip2`.
+  More information: &lt;https://www.gnu.org/software/tar/manual/tar.html&gt;.
+
+  <green>[c]reate an archive and write it to a [f]ile:</green>
+
+      <cyan>tar cf </cyan><cyan><u>path/to/target.tar</u></cyan> <cyan><u>path/to/file1 path/to/file2 ...</u></cyan>
+
+"""
+
+[[example]]
+keys = "Alt+T"
+does = "help for the command you're typing, without losing it"

@@ -1,0 +1,19 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "system"
+
+[[example]]
+type = "sysinfo --logo none"
+does = "your system at a glance: OS, kernel, uptime, shell"
+output = """
+<green><b>goat</b></green>@<green><b>demo</b></green>
+---------
+<cyan><b>OS</b></cyan>: CachyOS x86_64
+<cyan><b>Host</b></cyan>: Victus by HP Gaming Laptop 16-r1xxx
+<cyan><b>Kernel</b></cyan>: Linux 7.3.7-2-cachyos
+<cyan><b>Uptime</b></cyan>: 2 hours, 40 mins
+<cyan><b>Packages</b></cyan>: 10 (appimage), 23 (flatpak), 2122 (pacman)
+<cyan><b>Shell</b></cyan>: zsh 5.9.2
+"""
