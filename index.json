@@ -1,9 +1,9 @@
 {
   "format": 1,
   "registry": "official",
-  "sequence": 11,
-  "generated": 1796765508,
-  "expires": 1804541508,
+  "sequence": 12,
+  "generated": 1797062402,
+  "expires": 1804838402,
   "plugins": {
     "atuin": {
       "name": "Atuin",
@@ -18,6 +18,8 @@
         "database"
       ],
       "homepage": "https://atuin.sh",
+      "group": "shell",
+      "showcase": "4164f7c2214ecdd0f214b0bf46f7868a4160faa0d07980d7a620dfc0913f6bd5",
       "versions": {
         "1.0.0": {
           "files": {
@@ -138,6 +140,8 @@
         "man"
       ],
       "homepage": "https://github.com/sharkdp/bat",
+      "group": "files",
+      "showcase": "e5b71d6ffb640c6dfea19e3d7fa5a26bc720cdf82363832e4362f08f8e6a3e35",
       "versions": {
         "1.0.0": {
           "files": {
@@ -257,6 +261,8 @@
         "network"
       ],
       "homepage": "https://github.com/aristocratos/btop",
+      "group": "system",
+      "showcase": "a0ed0d813b6ebc5b9a71ec8b7dbaeee54dbccd02e5ddb0f87a9dc0095a3928f2",
       "versions": {
         "1.0.0": {
           "files": {
@@ -317,6 +323,8 @@
         "uutils"
       ],
       "homepage": "https://github.com/microsoft/coreutils",
+      "group": "shell",
+      "showcase": "bd45c5925c1267028db31a43dcd6733d10a98da443a35ade2d24cdc5c54bad0f",
       "versions": {
         "1.0.0": {
           "files": {
@@ -354,6 +362,8 @@
         "syntax-highlighting"
       ],
       "homepage": "https://github.com/dandavison/delta",
+      "group": "git",
+      "showcase": "308d9b12a424bd28518579c5a9e287c8452fc3b6db11d129a30b7dbb25d4c159",
       "versions": {
         "1.0.0": {
           "files": {
@@ -465,6 +475,8 @@
         "project"
       ],
       "homepage": "https://direnv.net",
+      "group": "git",
+      "showcase": "0c9254c11095bd4f33d90f44ba714b0dc4af206cb6c6d5488ddd85cc1166b22a",
       "versions": {
         "1.0.0": {
           "files": {
@@ -515,6 +527,8 @@
         "completion"
       ],
       "homepage": "https://docs.docker.com/engine/cli/completion/",
+      "group": "system",
+      "showcase": "d6cb5ae838c4a6169c6a2f837bd1d2b73c5e7ac319dc9551b1ddd540d47d22aa",
       "versions": {
         "1.0.0": {
           "files": {
@@ -597,6 +611,8 @@
         "storage"
       ],
       "homepage": "https://github.com/bootandy/dust",
+      "group": "files",
+      "showcase": "ae53edec6e59b876cdc5827086dbbea1edf33d5dfabe1aaf841422c52c54c513",
       "versions": {
         "1.0.0": {
           "files": {
@@ -687,6 +703,8 @@
         "help"
       ],
       "homepage": "https://www.vim.org/",
+      "group": "shell",
+      "showcase": "25c43a6643b258917b48367ad6c84e87cce114fcc9560d254270647dbbfc4112",
       "versions": {
         "1.0.0": {
           "files": {
@@ -733,6 +751,8 @@
         "git"
       ],
       "homepage": "https://eza.rocks",
+      "group": "files",
+      "showcase": "5ecadfe40f6724452426aba0360c086c567cd72946bef374f8dff88a29fb7b5e",
       "versions": {
         "1.0.0": {
           "files": {
@@ -818,6 +838,8 @@
         "neofetch"
       ],
       "homepage": "https://github.com/fastfetch-cli/fastfetch",
+      "group": "system",
+      "showcase": "d228cea5a93a0e833fb84f9736f9e6418655a3668d09cadbdf259d5e8e61ca10",
       "versions": {
         "1.0.0": {
           "files": {
@@ -907,6 +929,8 @@
         "directories"
       ],
       "homepage": "https://github.com/sharkdp/fd",
+      "group": "files",
+      "showcase": "41a753e4d4dd20cfe8ad3c4fa099a22c21bb5d436b6d13ba28290538b79e309b",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1020,6 +1044,8 @@
         "runtime"
       ],
       "homepage": "https://fnm.vercel.app",
+      "group": "languages",
+      "showcase": "91d77525dcc80644cf55a52cea1a4f9e039830a1833393722847043229cf92ea",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1123,6 +1149,8 @@
         "ci"
       ],
       "homepage": "https://cli.github.com",
+      "group": "git",
+      "showcase": "7a8f07078fcfc77956dde4d5252e8df36e72cb81774d365f9d8f03587598e81d",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1199,6 +1227,8 @@
         "snippets"
       ],
       "homepage": "https://git-scm.com/docs",
+      "group": "git",
+      "showcase": "8fe68c4a2b3959b0de9cf44a66c0697e9c0552f1b15b56203ca12357d5bfe233",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1245,6 +1275,8 @@
         "top"
       ],
       "homepage": "https://htop.dev/",
+      "group": "system",
+      "showcase": "69fb4dd932c7279ad480e1c099ca4e60f55d9b07d8a48b43ccc0b6b81736ba63",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1298,6 +1330,8 @@
         "api"
       ],
       "homepage": "https://jless.io",
+      "group": "data",
+      "showcase": "461100347a25847db813e6592dbb69a3cbdbcdf5bfddc41fd39e6a6d166a1d0f",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1340,6 +1374,8 @@
         "api"
       ],
       "homepage": "https://jqlang.org",
+      "group": "data",
+      "showcase": "52d6c1949bf1cca8a2bb781dcd75279784b2a6b07955a749dad80855ba56f888",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1411,6 +1447,8 @@
         "build"
       ],
       "homepage": "https://just.systems",
+      "group": "git",
+      "showcase": "c802675a488ea0b3ee8c2ea73cfe33290f0b76dbd4ee97beed21262d151f34d0",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1518,6 +1556,8 @@
         "commit"
       ],
       "homepage": "https://github.com/jesseduffield/lazygit",
+      "group": "git",
+      "showcase": "cbfbc9a13cad0e40c7e69b98ffda8c70a828bd4142cda98835c8f7c5ced7a66d",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1630,6 +1670,8 @@
         "files"
       ],
       "homepage": "https://micro-editor.github.io",
+      "group": "files",
+      "showcase": "dec9d9a4f03352fc5f7d5d213a644f062a62ca4a2548f0887303f77849e48c44",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1763,6 +1805,8 @@
         "pager"
       ],
       "homepage": "https://github.com/goatty-dev/goatty-registry/tree/main/plugins/open-by-type",
+      "group": "files",
+      "showcase": "dc442a2cbd339afa8ebd3f787c421978c6931f732bac3261eab8a8f17ac5b820",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1802,6 +1846,8 @@
         "f"
       ],
       "homepage": "https://github.com/iffse/pay-respects",
+      "group": "shell",
+      "showcase": "b4af0af3065d2f6d8af00615996a802bf641d732b299b5d4feb979685d0f32ce",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1850,6 +1896,8 @@
         "tree"
       ],
       "homepage": "https://github.com/dalance/procs",
+      "group": "system",
+      "showcase": "d01b1b371746f1b2067ef38bc16ecc95f34788cfaca4da44167bf1f460abfe00",
       "versions": {
         "1.0.0": {
           "files": {
@@ -1937,6 +1985,8 @@
         "rsync"
       ],
       "homepage": "https://rclone.org",
+      "group": "data",
+      "showcase": "8435119398d639b536d2d5f60f1bb9b99a70aafe42554297f49bab9a0a2af024",
       "versions": {
         "1.0.0": {
           "files": {
@@ -2010,6 +2060,8 @@
         "code"
       ],
       "homepage": "https://github.com/BurntSushi/ripgrep",
+      "group": "files",
+      "showcase": "107b51ebe1969aaa5e114a520cad30ed05e53ea1f3f8b8ca66c73a9e2806f0de",
       "versions": {
         "1.0.0": {
           "files": {
@@ -2123,6 +2175,8 @@
         "completion"
       ],
       "homepage": "https://tailscale.com/kb/1080/cli",
+      "group": "system",
+      "showcase": "7d2d8b3c2cfbd6b9d1e9f98afb05c69f302febf5096f6870d3a57206ded84e08",
       "versions": {
         "1.0.0": {
           "files": {
@@ -2165,6 +2219,8 @@
         "examples"
       ],
       "homepage": "https://github.com/tealdeer-rs/tealdeer",
+      "group": "shell",
+      "showcase": "2804a10c2205bf0dc76bd1dc880fc4ede4d43835c1f50574ac723eb24dc61117",
       "versions": {
         "1.0.0": {
           "files": {
@@ -2268,6 +2324,8 @@
         "runtime"
       ],
       "homepage": "https://docs.astral.sh/uv",
+      "group": "languages",
+      "showcase": "61f7be32b17c594cfdb21860296accd5edf7372bfebd4ccea5b8749921fd659d",
       "versions": {
         "1.0.0": {
           "files": {
@@ -2376,6 +2434,8 @@
         "network"
       ],
       "homepage": "https://github.com/ducaale/xh",
+      "group": "data",
+      "showcase": "84ce44d203ca54982dcee40b985f421757d9ad3087181edc14a925b993fbf841",
       "versions": {
         "1.0.0": {
           "files": {
@@ -2449,6 +2509,8 @@
         "navigation"
       ],
       "homepage": "https://yazi-rs.github.io",
+      "group": "files",
+      "showcase": "0892c7b9d67462175c518eeaebda4217196f858d0b7e8c9bc7cb217df8cd84d3",
       "versions": {
         "1.0.0": {
           "files": {
@@ -2524,6 +2586,8 @@
         "jq"
       ],
       "homepage": "https://mikefarah.gitbook.io/yq/",
+      "group": "data",
+      "showcase": "c33a8ac06b57a0a3cfa2a1243496397723dbcc099587997aaf836fb0667cb60b",
       "versions": {
         "1.0.0": {
           "files": {
@@ -2595,6 +2659,8 @@
         "autojump"
       ],
       "homepage": "https://github.com/ajeetdsouza/zoxide",
+      "group": "shell",
+      "showcase": "717e47000921b8becdddacbd0be609ccbe467dd8ace32dade7f3c3d6b7ea512c",
       "versions": {
         "1.0.0": {
           "files": {
@@ -2694,6 +2760,8 @@
         "productivity"
       ],
       "homepage": "https://github.com/MichaelAquilina/zsh-you-should-use",
+      "group": "shell",
+      "showcase": "caae4bb3199e18bf7914836bdb5f3ad1adc539026a049d6cfb5f01b7c1428cd2",
       "versions": {
         "1.0.0": {
           "files": {
