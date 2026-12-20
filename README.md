@@ -23,6 +23,8 @@ A plugin is a reviewed, declarative `plugin.toml`: which program to download (pi
 | [docker](plugins/docker) | Tab completion and short aliases for your Docker CLI | – (uses yours) | cached `docker completion zsh` |
 | [Tailscale](plugins/tailscale) | Tab completion, short aliases (`tss`, `tsip`, …) and machine pickers for your Tailscale CLI | – (uses yours) | cached `tailscale completion zsh` |
 | [atuin](plugins/atuin) | Shell history in a database: full-screen search on Ctrl+R, optional sync between machines | Atuin 18.24.2 | `atuin init zsh` |
+| [Java](plugins/java) | JAVA_HOME follows each project's `.java-version` / `.sdkmanrc` / `.tool-versions`; `jdk use`, `jdk local`, `jdk install` (Temurin) | – (finds your JDKs; `jdk install` downloads Temurin) | cd hook + `jdk` function |
+| [Gradle](plugins/gradle) | `gw` runs the nearest `./gradlew` from any subfolder; task picker, Tab completion, short aliases (`gwb`, `gwt`, …) | – (uses the project's wrapper) | Tab completion for `gw` |
 | [Exit Vim](plugins/exit-vim) | Palette commands to exit Vim (and save, undo, find, replace…), only while Vim or Neovim runs | – (types keys into your Vim) | – |
 
 ## Layout

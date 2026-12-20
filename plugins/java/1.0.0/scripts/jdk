@@ -1,0 +1,460 @@
+#!/bin/sh
+# jdk: find, pick and install Java Development Kits (goatty's java plugin).
+#
+# In goatty shells the plugin's `jdk` shell function wraps this script and
+# adds `jdk use` (switch this shell) and `jdk auto`. Everything else lands
+# here, and the shell function asks `jdk home` which folder a version means.
+#
+# Environment (set from the plugin's settings):
+#   JDK_INSTALL_DIR       where `jdk install` puts JDKs (default ~/.jdks)
+#   JDK_SEARCH_PATH       more folders holding JDKs, separated like PATH
+#   JDK_DEFAULT_VERSION   the version outside projects (may be empty)
+set -u
+
+install_dir=${JDK_INSTALL_DIR:-$HOME/.jdks}
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/goatty/java-jdks.tsv
+quiet=false
+
+say() { printf '%s\n' "$*" >&2; }
+die() { printf 'jdk: %s\n' "$*" >&2; exit 1; }
+
+# --- Finding JDKs -------------------------------------------------------------
+
+# Folders whose subfolders are JDKs: where package managers, IDEs and version
+# managers put them. One per line; missing ones are skipped later.
+roots() {
+  printf '%s\n' "$install_dir"
+  if [ -n "${JDK_SEARCH_PATH:-}" ]; then
+    printf '%s\n' "$JDK_SEARCH_PATH" | tr ':' '\n'
+  fi
+  printf '%s\n' \
+    "$HOME/.jdks" \
+    "${SDKMAN_DIR:-$HOME/.sdkman}/candidates/java" \
+    "${GRADLE_USER_HOME:-$HOME/.gradle}/jdks" \
+    "${ASDF_DATA_DIR:-$HOME/.asdf}/installs/java" \
+    "${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/installs/java" \
+    "$HOME/.jabba/jdk" \
+    "$HOME/Library/Java/JavaVirtualMachines" \
+    /Library/Java/JavaVirtualMachines \
+    /usr/lib/jvm /usr/lib64/jvm /usr/java /usr/local/java /opt/java /opt/jdk /opt/jdks
+}
+
+# JDKs that aren't in such a folder: Homebrew's openjdk formulae.
+singles() {
+  for h in /opt/homebrew/opt/openjdk*/libexec/openjdk.jdk/Contents/Home \
+    /usr/local/opt/openjdk*/libexec/openjdk.jdk/Contents/Home \
+    /home/linuxbrew/.linuxbrew/opt/openjdk*/libexec; do
+    [ -x "$h/bin/java" ] && printf '%s\n' "$h"
+  done
+  return 0
+}
+
+# The JDK home in folder $1 (it may be the folder itself, a macOS bundle, or
+# one level down, like Gradle's and SDKMAN's archives), or nothing.
+home_in() {
+  for h in "$1" "$1/Contents/Home" "$1"/*/ "$1"/*/Contents/Home; do
+    h=${h%/}
+    if [ -x "$h/bin/java" ]; then
+      (cd -P -- "$h" 2>/dev/null && pwd -P)
+      return 0
+    fi
+  done
+  return 1
+}
+
+# A canonical vendor name from what a `release` file's IMPLEMENTOR says.
+vendor_of() {
+  impl=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')
+  case $impl in
+    *graalvm*) echo graalvm ;;
+    *adoptium* | *adoptopenjdk*) echo temurin ;;
+    *azul*) echo zulu ;;
+    *amazon*) echo corretto ;;
+    *bellsoft*) echo liberica ;;
+    *microsoft*) echo microsoft ;;
+    *sap*) echo sapmachine ;;
+    *ibm* | *international\ business*) echo semeru ;;
+    *jetbrains*) echo jbr ;;
+    *tencent*) echo kona ;;
+    *alibaba*) echo dragonwell ;;
+    *red\ hat*) echo redhat ;;
+    *oracle*) echo oracle ;;
+    '' | n/a) echo openjdk ;;
+    *) printf '%s\n' "$impl" | awk '{ gsub(/[^a-z0-9]/, "", $1); print ($1 == "" ? "openjdk" : $1) }' ;;
+  esac
+}
+
+# One line for the JDK in $1: key, id, version, vendor, home, kind.
+describe() {
+  h=$1 ver= impl= graal=
+  if [ -f "$h/release" ]; then
+    ver=$(sed -n 's/^JAVA_VERSION="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$h/release" | head -n 1)
+    impl=$(sed -n 's/^IMPLEMENTOR="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$h/release" | head -n 1)
+    grep -q '^GRAALVM_VERSION=' "$h/release" && graal=1
+  fi
+  if [ -z "$ver" ]; then
+    # No release file (old JDKs): ask java itself, once, when scanning.
+    props=$("$h/bin/java" -XshowSettings:properties -version 2>&1)
+    ver=$(printf '%s\n' "$props" | sed -n 's/^ *java\.version = //p' | head -n 1)
+    impl=$(printf '%s\n' "$props" | sed -n 's/^ *java\.vendor = //p' | head -n 1)
+  fi
+  [ -n "$ver" ] || return 0
+  if [ -n "$graal" ]; then vendor=graalvm; else vendor=$(vendor_of "$impl"); fi
+  kind=jre
+  [ -x "$h/bin/javac" ] && kind=jdk
+  printf '%s\t%s\t%s\t%s\n' "$ver" "$vendor" "$h" "$kind" | awk -F '\t' '
+    BEGIN { OFS = "\t" }
+    {
+      v = $1
+      sub(/^1\./, "", v)                # 1.8.0_392 -> 8.0_392
+      gsub(/[_+]/, ".", v)              # 8.0_392 -> 8.0.392
+      sub(/[^0-9.].*$/, "", v)          # 21.0.2-ea -> 21.0.2
+      sub(/\.+$/, "", v)
+      n = split(v, c, ".")
+      key = ""
+      for (i = 1; i <= 5; i++) key = key sprintf("%06d", (i <= n ? c[i] + 0 : 0))
+      key = key ($4 == "jdk" ? "1" : "0")
+      print key, v "-" $2, v, $2, $3, $4
+    }'
+}
+
+scan() {
+  seen=
+  { roots | while IFS= read -r root; do
+      [ -n "$root" ] && [ -d "$root" ] || continue
+      for d in "$root"/*; do
+        [ -d "$d" ] || continue
+        case ${d##*/} in current | default | default-java | default-runtime | latest) continue ;; esac
+        home_in "$d"
+      done
+    done
+    singles
+  } | awk '!seen[$0]++' | while IFS= read -r h; do describe "$h"; done |
+    sort -r | awk -F '\t' '!seen[$2]++'
+}
+
+roots_line() { printf '#roots\t%s\n' "$(roots | tr '\n' '|')"; }
+
+# The JDK list, from the cache while it's current: same folders, none of
+# them changed since (installing or removing a JDK changes its folder), and
+# every listed JDK still there.
+jdks() {
+  if [ "${1:-}" != refresh ] && [ -s "$cache" ] && [ "$(head -n 1 "$cache")" = "$(roots_line)" ]; then
+    stale=
+    while IFS= read -r r; do
+      if [ -n "$r" ] && [ -d "$r" ] && [ -n "$(find "$r" -maxdepth 0 -newer "$cache" 2>/dev/null)" ]; then stale=1; break; fi
+    done <<EOF
+$(roots)
+EOF
+    if [ -z "$stale" ]; then
+      ok=1
+      while IFS="$(printf '\t')" read -r _ _ _ _ h _; do
+        [ -x "$h/bin/java" ] || { ok=; break; }
+      done <<EOF
+$(tail -n +2 "$cache")
+EOF
+      if [ -n "$ok" ]; then tail -n +2 "$cache"; return 0; fi
+    fi
+  fi
+  list=$(scan)
+  if mkdir -p "${cache%/*}" 2>/dev/null; then
+    tmp=$cache.tmp.$$
+    { roots_line; [ -n "$list" ] && printf '%s\n' "$list"; } >"$tmp" 2>/dev/null &&
+      mv -f "$tmp" "$cache" 2>/dev/null || rm -f "$tmp"
+  fi
+  [ -n "$list" ] && printf '%s\n' "$list"
+  return 0
+}
+
+# --- Versions ------------------------------------------------------------------
+
+# "version<TAB>vendor" for a spec as version files write it: 21, 17.0.9,
+# 1.8, temurin-21, zulu-17.0.9, graalvm-community-21 (mise, asdf), 21.0.2-tem,
+# 17.0.9-amzn (SDKMAN), openjdk64-17.0.2 (jenv).
+parse_spec() {
+  printf '%s\n' "$1" | tr '[:upper:]' '[:lower:]' | awk '
+    {
+      n = split($0, t, "-")
+      ver = ""; vendor = ""
+      for (i = 1; i <= n; i++) {
+        if (ver == "" && t[i] ~ /^[0-9]/) { ver = t[i]; continue }
+        w = t[i]; sub(/(32|64)$/, "", w)
+        if (vendor == "" && w != "" && w !~ /^(open|openjdk|java|jdk|community|ce|ee|ga|lts)$/) vendor = w
+      }
+      sub(/^1\./, "", ver); gsub(/[_+]/, ".", ver); sub(/[^0-9.].*$/, "", ver); sub(/\.+$/, "", ver)
+      if (vendor ~ /^(tem|temurin|adoptium|adoptopenjdk|adopt|eclipse)$/) vendor = "temurin"
+      else if (vendor ~ /^(zulu|azul)$/) vendor = "zulu"
+      else if (vendor ~ /^(amzn|corretto|amazon)$/) vendor = "corretto"
+      else if (vendor ~ /^(graal|graalce|graalvm|grl|nik)$/) vendor = "graalvm"
+      else if (vendor ~ /^(librca|liberica|bellsoft)$/) vendor = "liberica"
+      else if (vendor ~ /^(ms|microsoft)$/) vendor = "microsoft"
+      else if (vendor ~ /^(sapmchn|sapmachine|sap)$/) vendor = "sapmachine"
+      else if (vendor ~ /^(sem|semeru|ibm)$/) vendor = "semeru"
+      else if (vendor ~ /^(jbr|jetbrains)$/) vendor = "jbr"
+      else if (vendor ~ /^(kona|tencent)$/) vendor = "kona"
+      else if (vendor ~ /^(albba|dragonwell|alibaba)$/) vendor = "dragonwell"
+      printf "%s\t%s\n", ver, vendor
+    }'
+}
+
+# The home of the newest JDK matching spec $1 (a JDK of the named vendor
+# first, any vendor after), or nothing.
+resolve() {
+  if [ -d "$1" ] && [ -x "$1/bin/java" ]; then
+    (cd -P -- "$1" && pwd -P)
+    return 0
+  fi
+  parsed=$(parse_spec "$1")
+  want=${parsed%"$(printf '\t')"*}
+  vendor=${parsed#*"$(printf '\t')"}
+  [ -n "$want" ] || return 1
+  # Best first: the exact version from the named vendor, from any vendor,
+  # then (a patch release nobody has here) the newest of the same major
+  # version, again the named vendor's first.
+  jdks | awk -F '\t' -v want="$want" -v vendor="$vendor" '
+    function matches(v, upto,   w, c, i) {
+      split(want, w, "."); split(v, c, ".")
+      for (i = 1; i <= upto; i++) if (c[i] == "" || c[i] + 0 != w[i] + 0) return 0
+      return 1
+    }
+    BEGIN { n = split(want, parts, ".") }
+    {
+      if (matches($3, n)) {
+        if (vendor != "" && $4 == vendor) { print $5; found = 1; exit }
+        if (exact == "") exact = $5
+      }
+      if (matches($3, 1)) {
+        if (vendor != "" && $4 == vendor && major_v == "") major_v = $5
+        if (major == "") major = $5
+      }
+    }
+    END {
+      if (found) exit
+      if (exact != "") print exact
+      else if (major_v != "") print major_v
+      else if (major != "") print major
+    }'
+}
+
+# The version the folder $1 (or a parent) asks for, as "spec<TAB>file": the
+# nearest .java-version, .sdkmanrc (java=…) or .tool-versions (java …).
+project_spec() {
+  dir=$1
+  while :; do
+    if [ -f "$dir/.java-version" ]; then
+      s=$(sed -e 's/#.*//' -e 's/[[:space:]]//g' "$dir/.java-version" | sed -n '/./{p;q;}')
+      [ -n "$s" ] && { printf '%s\t%s\n' "$s" "$dir/.java-version"; return 0; }
+    fi
+    if [ -f "$dir/.sdkmanrc" ]; then
+      s=$(sed -n 's/^[[:space:]]*java[[:space:]]*=[[:space:]]*\([^[:space:]#]*\).*/\1/p' "$dir/.sdkmanrc" | head -n 1)
+      [ -n "$s" ] && { printf '%s\t%s\n' "$s" "$dir/.sdkmanrc"; return 0; }
+    fi
+    if [ -f "$dir/.tool-versions" ]; then
+      s=$(sed -n 's/^[[:space:]]*java[[:space:]]\{1,\}\([^[:space:]#]*\).*/\1/p' "$dir/.tool-versions" | head -n 1)
+      [ -n "$s" ] && { printf '%s\t%s\n' "$s" "$dir/.tool-versions"; return 0; }
+    fi
+    [ "$dir" = / ] || [ -z "$dir" ] && return 1
+    dir=$(dirname -- "$dir")
+  done
+}
+
+# --- Commands -----------------------------------------------------------------
+
+active_home() {
+  [ -n "${JAVA_HOME:-}" ] && [ -d "$JAVA_HOME" ] && (cd -P -- "$JAVA_HOME" && pwd -P)
+}
+
+cmd_list() {
+  mode=${1:-}
+  list=$(jdks ${2:-})
+  if [ -z "$list" ]; then
+    [ "$mode" = --plain ] || [ "$mode" = --ids ] && return 0
+    say "No JDKs found. Install one with: jdk install 21"
+    say "(jdk looks in $install_dir, ~/.sdkman, ~/.gradle/jdks, mise, asdf, /usr/lib/jvm, /Library/Java and more.)"
+    return 1
+  fi
+  case $mode in
+    --plain) printf '%s\n' "$list" | awk -F '\t' 'BEGIN { OFS = "\t" } { print $2, $4 " " $3 ($6 == "jre" ? " (JRE)" : ""), $5 }' ;;
+    --ids) printf '%s\n' "$list" | cut -f 2 ;;
+    *)
+      active=$(active_home)
+      printf '%s\n' "$list" | awk -F '\t' -v active="$active" '
+        { printf "%s %-12s %-11s %s%s\n", ($5 == active ? "*" : " "), $3, $4, $5, ($6 == "jre" ? "  (JRE, no javac)" : "") }'
+      ;;
+  esac
+}
+
+cmd_home() {
+  spec=${1:-}
+  if [ -z "$spec" ]; then
+    spec=$(project_spec "$PWD" | cut -f 1)
+    [ -n "$spec" ] || spec=${JDK_DEFAULT_VERSION:-}
+    [ -n "$spec" ] || { active_home && return 0; $quiet || say "jdk: no version asked for here; pass one, like: jdk home 21"; return 1; }
+  fi
+  h=$(resolve "$spec")
+  if [ -z "$h" ]; then
+    $quiet || say "jdk: Java $spec isn't installed. Install it with: jdk install $spec (or see: jdk list)"
+    return 1
+  fi
+  printf '%s\n' "$h"
+}
+
+cmd_which() {
+  found=$(project_spec "$PWD")
+  if [ -n "$found" ]; then
+    printf '%s\t%s\n' "${found%"$(printf '\t')"*}" "${found#*"$(printf '\t')"}"
+  elif [ -n "${JDK_DEFAULT_VERSION:-}" ]; then
+    printf '%s\t%s\n' "$JDK_DEFAULT_VERSION" "default"
+  else
+    $quiet || say "No .java-version, .sdkmanrc or .tool-versions here or in a parent folder, and no default version."
+    return 1
+  fi
+}
+
+cmd_local() {
+  [ $# -ge 1 ] && [ -n "$1" ] || die "usage: jdk local VERSION  (writes .java-version here, like: jdk local 21)"
+  case $1 in */* | *[[:space:]]*) die "a version like 21, 17.0.9 or temurin-21, not a path" ;; esac
+  printf '%s\n' "$1" >.java-version || die "can't write .java-version here"
+  printf 'Wrote .java-version (%s)\n' "$1"
+  if [ -z "$(resolve "$1")" ]; then
+    say "Java $1 isn't installed yet. Install it with: jdk install $1"
+  fi
+}
+
+# Temurin's names for this OS and CPU in Adoptium's API.
+adoptium_platform() {
+  case $(uname -s) in
+    Linux)
+      os=linux
+      if [ -f /etc/alpine-release ] || ldd --version 2>&1 | grep -qi musl; then os=alpine-linux; fi
+      ;;
+    Darwin) os=mac ;;
+    *) die "jdk install works on Linux and macOS here; use your package manager on $(uname -s)" ;;
+  esac
+  case $(uname -m) in
+    x86_64 | amd64) arch=x64 ;;
+    aarch64 | arm64) arch=aarch64 ;;
+    armv7* | armv6*) arch=arm ;;
+    ppc64le) arch=ppc64le ;;
+    s390x) arch=s390x ;;
+    riscv64) arch=riscv64 ;;
+    *) die "no Temurin builds for $(uname -m)" ;;
+  esac
+}
+
+sha256_of() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d ' ' -f 1
+  elif command -v shasum >/dev/null 2>&1; then shasum -a 256 "$1" | cut -d ' ' -f 1
+  else die "neither sha256sum nor shasum is installed: can't check the download"
+  fi
+}
+
+cmd_install() {
+  command -v curl >/dev/null 2>&1 || die "jdk install needs curl"
+  spec=${1:-}
+  if [ -z "$spec" ]; then
+    spec=$(curl -fsS https://api.adoptium.net/v3/info/available_releases | tr -d ' \n' |
+      sed -n 's/.*"most_recent_lts":\([0-9]*\).*/\1/p')
+    [ -n "$spec" ] || die "couldn't ask Adoptium for the newest LTS version; name one, like: jdk install 21"
+    say "Installing the newest LTS release, Java $spec"
+  fi
+  parsed=$(parse_spec "$spec")
+  want=${parsed%"$(printf '\t')"*}
+  vendor=${parsed#*"$(printf '\t')"}
+  case $vendor in
+    '' | temurin) ;;
+    *) die "jdk install installs Eclipse Temurin. For $vendor, use its installer or IntelliJ (File > Project Structure > SDKs), then jdk finds it." ;;
+  esac
+  feature=${want%%.*}
+  case $feature in '' | *[!0-9]*) die "usage: jdk install VERSION  (a Java version like 21, 17 or 8)" ;; esac
+  [ "$feature" = "$want" ] || say "jdk install gets the newest Java $feature release (not exactly $want)"
+  adoptium_platform
+  api="https://api.adoptium.net/v3/binary/latest/$feature/ga/$os/$arch/jdk/hotspot/normal/eclipse"
+  url=$(curl -fsS -o /dev/null -w '%{redirect_url}' "$api" 2>/dev/null)
+  [ -n "$url" ] || die "Adoptium has no Temurin $feature JDK for $os/$arch"
+  case $url in
+    https://github.com/adoptium/*) ;;
+    *) die "unexpected download location, not installing: $url" ;;
+  esac
+  file=${url##*/}
+  case $file in *.tar.gz) ;; *) die "unexpected download, not installing: $file" ;; esac
+  sum=$(curl -fsSL "$url.sha256.txt" | awk '{ print $1; exit }')
+  printf '%s' "$sum" | grep -Eq '^[0-9a-f]{64}$' || die "couldn't get the published SHA-256 of $file"
+
+  mkdir -p -- "$install_dir" || die "can't create $install_dir"
+  tmp=$(mktemp -d "$install_dir/.jdk-install.XXXXXX") || die "can't write to $install_dir"
+  trap 'rm -rf -- "$tmp"' EXIT
+  trap 'exit 130' INT TERM
+  say "Downloading $file"
+  curl -fL --progress-bar -o "$tmp/$file" "$url" || die "download failed"
+  [ "$(sha256_of "$tmp/$file")" = "$sum" ] || die "$file doesn't match its published SHA-256: not installing"
+  mkdir "$tmp/x" && tar -xzf "$tmp/$file" -C "$tmp/x" || die "couldn't unpack $file"
+  top=$(ls "$tmp/x")
+  [ -n "$top" ] && [ "$(printf '%s\n' "$top" | wc -l)" -eq 1 ] && [ -d "$tmp/x/$top" ] || die "unexpected archive layout in $file"
+  h=$(home_in "$tmp/x/$top") || die "no bin/java in $file"
+  ver=$(describe "$h" | cut -f 3)
+  [ -n "$ver" ] || die "can't tell the version of the JDK in $file"
+  dest=$install_dir/temurin-$ver
+  if [ -e "$dest" ]; then
+    say "Temurin $ver is already installed in $dest"
+    return 0
+  fi
+  mv -- "$tmp/x/$top" "$dest" || die "couldn't move it to $dest"
+  printf 'Installed Temurin %s in %s\n' "$ver" "$dest"
+}
+
+cmd_remove() {
+  [ $# -ge 1 ] && [ -n "$1" ] || die "usage: jdk remove VERSION"
+  h=$(resolve "$1")
+  [ -n "$h" ] || die "Java $1 isn't installed"
+  base=$(cd -P -- "$install_dir" 2>/dev/null && pwd -P) || die "jdk only removes JDKs it installed (in $install_dir)"
+  case $h in
+    "$base"/*) ;;
+    *) die "$h wasn't installed by jdk install; remove it with the tool that installed it" ;;
+  esac
+  # The folder directly in the install dir (a macOS JDK's home is inside it).
+  rel=${h#"$base"/}
+  dir=$base/${rel%%/*}
+  printf 'Remove %s? [y/N] ' "$dir" >&2
+  read -r answer || answer=
+  case $answer in y | Y | yes) ;; *) say "Nothing removed."; return 1 ;; esac
+  rm -rf -- "$dir" && printf 'Removed %s\n' "$dir"
+}
+
+usage() {
+  cat <<'EOF'
+jdk: find, pick and install Java Development Kits
+
+  jdk list               the JDKs on this computer (* = JAVA_HOME)
+  jdk use VERSION        use one in this shell (21, 17.0.9, temurin-21, a path, system)
+  jdk auto               go back to picking it from version files and the default
+  jdk current            the JDK in use and why
+  jdk local VERSION      write .java-version in this folder (projects pick it up on cd)
+  jdk install [VERSION]  download Eclipse Temurin (default: the newest LTS)
+  jdk remove VERSION     remove a JDK that jdk install added
+  jdk home [VERSION]     print a JDK's folder (no VERSION: this project's)
+  jdk which              the version this folder asks for, and the file that says so
+  jdk refresh            look for JDKs again (after installing one by hand)
+
+Projects say which Java they want in .java-version, .sdkmanrc (java=21.0.2-tem)
+or .tool-versions (java temurin-21), in their folder or a parent.
+EOF
+}
+
+[ "${1:-}" = --quiet ] && { quiet=true; shift; }
+cmd=${1:-list}
+[ $# -gt 0 ] && shift
+[ "${1:-}" = -- ] && shift
+case $cmd in
+  list | ls) cmd_list "${1:-}" ;;
+  refresh) cmd_list "" refresh ;;
+  home) cmd_home "${1:-}" ;;
+  which) cmd_which ;;
+  local) cmd_local "$@" ;;
+  install) cmd_install "${1:-}" ;;
+  remove | uninstall) cmd_remove "$@" ;;
+  use | auto | current)
+    die "\`jdk $cmd\` changes your shell, so it works in goatty shells with the java plugin on (this is the jdk script)." ;;
+  help | -h | --help) usage ;;
+  *) say "jdk: unknown command: $cmd"; usage >&2; exit 2 ;;
+esac

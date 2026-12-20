@@ -1,0 +1,18 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "git"
+
+[[example]]
+type = "gwb"
+does = "from src/main/java too: the project's ./gradlew build"
+output = """
+
+<green><b>BUILD SUCCESSFUL</b></green> in 1s
+7 actionable tasks: 7 executed
+"""
+
+[[example]]
+keys = "Ctrl+Shift+P"
+does = "palette: run a Gradle task, picked from the project's list"
