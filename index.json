@@ -1,9 +1,9 @@
 {
   "format": 1,
   "registry": "official",
-  "sequence": 12,
-  "generated": 1797062402,
-  "expires": 1804838402,
+  "sequence": 13,
+  "generated": 1797793086,
+  "expires": 1805569086,
   "plugins": {
     "atuin": {
       "name": "Atuin",
@@ -583,6 +583,24 @@
             "plugin.toml": "c3c5c202df5c04d6ecafe4dd50aa1c75e3e2e074e784f2b20b1c423396e7536d",
             "pwsh/init.ps1": "7a59bad74e1f785d0e76190d5540392ed31c65f2182073e5b624fffdf5455807",
             "zsh/init.zsh": "aeccba0b232fe713e2d56dfd5681f70a588173ef3e8afecf096fae19cc451d8d"
+          },
+          "permissions": [
+            "shell-code",
+            "aliases"
+          ],
+          "targets": [],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.2.1": {
+          "files": {
+            "plugin.toml": "1e1d0cb612a1388ef979ee7e128e2040d820f64b27a9b1ad866cf61967077f2b",
+            "pwsh/init.ps1": "7a59bad74e1f785d0e76190d5540392ed31c65f2182073e5b624fffdf5455807",
+            "zsh/init.zsh": "21e20680d0ace5565e731d6d0a2164c52037e95927c61c50632b565ee228ea20"
           },
           "permissions": [
             "shell-code",
@@ -1263,6 +1281,60 @@
         }
       }
     },
+    "gradle": {
+      "name": "Gradle",
+      "summary": "`gw` runs the project's Gradle wrapper from any subfolder, with a task picker and short aliases",
+      "publisher": "goatty",
+      "category": "environment",
+      "keywords": [
+        "gradle",
+        "gradlew",
+        "wrapper",
+        "java",
+        "kotlin",
+        "android",
+        "build",
+        "tasks",
+        "jvm"
+      ],
+      "homepage": "https://gradle.org",
+      "group": "git",
+      "showcase": "b70cc985fd6e3ae351b757583caeaed439605aafe394459c907ed65dfb869a3c",
+      "versions": {
+        "1.0.0": {
+          "files": {
+            "plugin.toml": "baa418e5801f9a5455acb61a28e6929230e1b872cba158682baae354fa714f74",
+            "pwsh/init.ps1": "9dc1802020f5ae12dbda93d54cd525d95af01e5cde4e3d97880e721e52383403",
+            "scripts/gw": "c505865a3ca7795064e9db29642b37ff07f3871ed1abb5e51f0474ea4455c6ba",
+            "scripts/gw-tasks": "744064c319ad899f51a4bfc70f682ae222509b64883573446b9d20c17abbbc69",
+            "scripts/gw-tasks.ps1": "b5cb6914f456aa3b5507162d147cb4c33acb054e90b6be3af053fc4f71bcd9e5",
+            "scripts/gw.ps1": "14d9ff7563aca58a4db17c82417610d2ca13fd5cfa3f748b034e17c43650f9b4",
+            "zsh/init.zsh": "38850e8914fc4dbc69e0f1692a352052e0bc84492c94a37e4f166700bfe8af7e"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "aliases",
+            "env",
+            "commands",
+            "snippets",
+            "snippet-sources"
+          ],
+          "targets": [],
+          "goatty": ">=0.4.5",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        }
+      }
+    },
     "htop": {
       "name": "htop",
       "summary": "Shortcut for the interactive process viewer htop",
@@ -1311,6 +1383,59 @@
           ],
           "shells": [
             "zsh"
+          ]
+        }
+      }
+    },
+    "java": {
+      "name": "Java",
+      "summary": "Switch JDKs per project: JAVA_HOME follows .java-version, `jdk use 21`, `jdk install 21`",
+      "publisher": "goatty",
+      "category": "environment",
+      "keywords": [
+        "java",
+        "jdk",
+        "java_home",
+        "jvm",
+        "temurin",
+        "openjdk",
+        "sdkman",
+        "jenv",
+        "kotlin",
+        "runtime"
+      ],
+      "homepage": "https://adoptium.net",
+      "group": "languages",
+      "showcase": "9e6ae16ac5ce209c9cfd6a66da1f5c2a0516dac3feded3adfa8ddb45af2a4df8",
+      "versions": {
+        "1.0.0": {
+          "files": {
+            "plugin.toml": "4dd366ae9de2e38aa1e3eb0541df4507a8856bb92d79ffac61a0f75854792305",
+            "pwsh/init.ps1": "23e28fd487653af9d35b11e6e820ba347fdb8917e2e881cf75bc0a91a9a8f940",
+            "scripts/jdk": "d03006e051a6a20ea90216b60543ea19f52caec0ff64ed5847655c9fd55c0401",
+            "scripts/jdk.ps1": "10402e7c9fd364c53cf31bd4175765f4e11f754a3282a7958bc32a6bf4999e14",
+            "zsh/init.zsh": "e1feacd0bdadd16d893a16a088eb9aff281597b72530708c18fb681c9851e964"
+          },
+          "permissions": [
+            "binaries",
+            "shell-code",
+            "network",
+            "env",
+            "commands",
+            "snippets",
+            "snippet-sources"
+          ],
+          "targets": [],
+          "goatty": ">=0.4.5",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
           ]
         }
       }
@@ -2183,6 +2308,31 @@
             "plugin.toml": "7688fa0ff2166843e9a264016ecf2cfabcc2180228b605e4dba77f14a39ff7d8",
             "pwsh/init.ps1": "6576995b8b7487f5c337535ca19b4c0a1655d5281fe11da4e0a53004bfe5581d",
             "zsh/init.zsh": "0dcda9c72d1e31b39b535b03ceb1c07bf80e66e63caed4b45db06c2aaa313cb4"
+          },
+          "permissions": [
+            "shell-code",
+            "aliases",
+            "snippets",
+            "snippet-sources"
+          ],
+          "targets": [],
+          "goatty": ">=0.4.0",
+          "yanked": false,
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "shells": [
+            "zsh",
+            "powershell"
+          ]
+        },
+        "1.0.1": {
+          "files": {
+            "plugin.toml": "d1c40eb5ecf8e751da2e66b92e21adb3c19c64b13c98d777f0bfdc440d3c0481",
+            "pwsh/init.ps1": "6576995b8b7487f5c337535ca19b4c0a1655d5281fe11da4e0a53004bfe5581d",
+            "zsh/init.zsh": "d1dc3f92733e421b6fe8994a872c7ac108b3216a3809ac4ce2c9718595ca22d0"
           },
           "permissions": [
             "shell-code",
