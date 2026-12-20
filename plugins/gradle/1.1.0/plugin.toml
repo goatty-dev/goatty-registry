@@ -1,0 +1,406 @@
+schema = 1
+id = "gradle"
+name = "Gradle"
+version = "1.1.0"
+summary = "`gw` runs the project's Gradle wrapper from any subfolder, with a task picker and short aliases"
+description = """
+`gw build` runs the nearest `gradlew` from wherever you are in a project, a subproject or \
+`src/main/java`, so you never type `../../gradlew` again; outside a wrapper project it uses \
+the gradle on your PATH. Pick a task from the project's task list in the palette (like a \
+justfile's recipes), also any subproject's by its full path (`gw :app:run`, \
+`gw :26.3-fabric:runClient`) from anywhere in the build, complete task names with Tab, and \
+use short aliases like `gwb`, `gwt` and `gwcb`. Options you'd otherwise repeat (plain \
+console, all warnings, parallel builds, the build cache) are settings. This plugin doesn't install Gradle: projects bring their own \
+through the wrapper. Gradle needs a JDK; the java plugin switches JAVA_HOME per project.
+"""
+publisher = "goatty"
+homepage = "https://gradle.org"
+license = "MIT OR Apache-2.0"
+keywords = ["gradle", "gradlew", "wrapper", "java", "kotlin", "android", "build", "tasks", "jvm", "multi-project", "subproject"]
+
+[compat]
+goatty = ">=0.4.5"
+os = ["linux", "macos", "windows"]
+shells = ["zsh", "powershell"]
+
+# --- gw and its task list --------------------------------------------------------
+
+[[script]]
+name = "gw"
+file = "scripts/gw"
+os = ["linux", "macos"]
+description = "Runs the nearest gradlew (or gradle from PATH) with the options from the settings"
+
+[[script]]
+name = "gw"
+file = "scripts/gw.ps1"
+os = ["windows"]
+description = "Runs the nearest gradlew.bat (or gradle from PATH) with the options from the settings"
+
+[[script]]
+name = "gw-tasks"
+file = "scripts/gw-tasks"
+os = ["linux", "macos"]
+description = "Lists the project's tasks for the task picker and Tab completion, cached per project"
+
+[[script]]
+name = "gw-tasks"
+file = "scripts/gw-tasks.ps1"
+os = ["windows"]
+description = "Lists the project's tasks for the task picker and Tab completion, cached per project"
+
+# --- Settings ----------------------------------------------------------------
+
+[[setting]]
+id = "aliases"
+label = "Short aliases"
+help = "gwb (build), gwc (clean), gwcb (clean build), gwt (test), gwr (run), gwa (assemble), gwck (check), gwbr (bootRun), gwd (dependencies), gwrd (build with refreshed dependencies) and gwstop (stop the Gradle daemons). Each runs gw, so it uses the project's wrapper."
+type = "bool"
+default = true
+group = "Commands"
+
+[[setting]]
+id = "gradle_alias"
+label = "Make `gradle` use the project's wrapper"
+help = "Typing `gradle` runs gw instead: the project's gradlew when there is one (the Gradle version the project expects), the gradle on your PATH otherwise. Replaces the `gradle` command at the prompt; scripts and other programs still run the real one."
+type = "bool"
+default = false
+group = "Commands"
+
+[[setting]]
+id = "all_projects"
+label = "Offer the tasks of every subproject"
+help = "In a multi-project build the task picker also lists each subproject's tasks by their full path, like `:app:run` or `:26.3-fabric:runClient` (and the root project's, like `:clean`), which run from anywhere in the build. Gradle lists them from the build's root folder, the one with settings.gradle(.kts), so projects the settings script makes in code count too. For Tab completion, type `:` first. Off: only the tasks of the project you're in. Large builds have long lists."
+type = "bool"
+default = true
+group = "Task picker"
+
+[[setting]]
+id = "console"
+label = "Console output"
+help = "How Gradle shows progress. Only for builds started with gw (and its aliases); `./gradlew` stays as it is."
+type = "choice"
+default = "auto"
+group = "Build options for gw"
+arg = "--console={value}"
+choices = [
+  { value = "auto", label = "Automatic", help = "Rich progress in a terminal, plain when piped.", arg = "" },
+  { value = "rich", label = "Rich", help = "Progress bar and colors." },
+  { value = "plain", label = "Plain", help = "Plain text, every task's output as it comes: easier to read back and to copy." },
+  { value = "verbose", label = "Verbose", help = "Rich, and names every task as it runs." },
+]
+
+[[setting]]
+id = "warning_mode"
+label = "Deprecation warnings"
+help = "Whether Gradle lists each deprecation warning (things that break with the next Gradle version) or only counts them."
+type = "choice"
+default = "summary"
+group = "Build options for gw"
+arg = "--warning-mode={value}"
+choices = [
+  { value = "summary", label = "Summary", help = "One line with the count (Gradle's default).", arg = "" },
+  { value = "all", label = "All", help = "Each warning, where it comes from." },
+  { value = "fail", label = "Fail the build", help = "Each warning, and the build fails if there were any." },
+  { value = "none", label = "None", help = "Don't mention them." },
+]
+
+[[setting]]
+id = "parallel"
+label = "Build projects in parallel"
+help = "Builds independent subprojects at the same time (--parallel). Faster for multi-project builds; a project's gradle.properties can turn it on for everyone instead."
+type = "bool"
+default = false
+group = "Build options for gw"
+arg = "--parallel"
+
+[[setting]]
+id = "build_cache"
+label = "Use the build cache"
+help = "Reuses task outputs from earlier builds, also across branches and clean builds (--build-cache), from Gradle's local cache in your Gradle user home."
+type = "bool"
+default = false
+group = "Build options for gw"
+arg = "--build-cache"
+
+[[setting]]
+id = "configuration_cache"
+label = "Use the configuration cache"
+help = "Skips the configuration phase when nothing changed (--configuration-cache). Much faster repeated builds; some older plugins don't support it yet and fail the build."
+type = "bool"
+default = false
+group = "Build options for gw"
+arg = "--configuration-cache"
+advanced = true
+
+[[setting]]
+id = "offline"
+label = "Offline"
+help = "Builds only with dependencies already in Gradle's cache (--offline); fails when one is missing."
+type = "bool"
+default = false
+group = "Build options for gw"
+arg = "--offline"
+advanced = true
+
+[[setting]]
+id = "user_home"
+label = "Gradle user home"
+help = "Where Gradle keeps its caches, downloaded distributions, toolchains and your gradle.properties (GRADLE_USER_HOME). Empty: ~/.gradle. Applies to every Gradle run in goatty shells, `./gradlew` too."
+type = "path"
+default = ""
+placeholder = "~/.gradle"
+group = "Gradle"
+advanced = true
+
+# --- Environment -------------------------------------------------------------
+
+[[env]]
+name = "GW_DEFAULT_ARGS"
+value = "{args}"
+
+[[env]]
+name = "GRADLE_USER_HOME"
+value = "{user_home}"
+
+# gw-tasks reads the task picker's setting from here: the picker runs it
+# without the plugin's environment variables.
+[[file]]
+name = "gw-tasks.conf"
+lines = ["# Generated by goatty from the gradle plugin's settings, for gw-tasks.", "all_projects={all_projects}"]
+
+# --- Aliases -----------------------------------------------------------------
+
+[[alias]]
+name = "gradle"
+command = "gw"
+when = "gradle_alias"
+description = "Run the project's Gradle wrapper (or gradle from PATH)"
+
+[[alias]]
+name = "gwb"
+command = "gw"
+args = ["build"]
+when = "aliases"
+description = "Assemble and test the project"
+
+[[alias]]
+name = "gwc"
+command = "gw"
+args = ["clean"]
+when = "aliases"
+description = "Delete the build folder"
+
+[[alias]]
+name = "gwcb"
+command = "gw"
+args = ["clean", "build"]
+when = "aliases"
+description = "Clean, then build"
+
+[[alias]]
+name = "gwt"
+command = "gw"
+args = ["test"]
+when = "aliases"
+description = "Run the tests"
+
+[[alias]]
+name = "gwr"
+command = "gw"
+args = ["run"]
+when = "aliases"
+description = "Run the application"
+
+[[alias]]
+name = "gwa"
+command = "gw"
+args = ["assemble"]
+when = "aliases"
+description = "Build the outputs without testing"
+
+[[alias]]
+name = "gwck"
+command = "gw"
+args = ["check"]
+when = "aliases"
+description = "Run all checks (tests, linters)"
+
+[[alias]]
+name = "gwbr"
+command = "gw"
+args = ["bootRun"]
+when = "aliases"
+description = "Run a Spring Boot application"
+
+[[alias]]
+name = "gwd"
+command = "gw"
+args = ["dependencies"]
+when = "aliases"
+description = "Show the dependency tree"
+
+[[alias]]
+name = "gwrd"
+command = "gw"
+args = ["build", "--refresh-dependencies"]
+when = "aliases"
+description = "Build, checking for newer dependency versions"
+
+[[alias]]
+name = "gwstop"
+command = "gw"
+args = ["--stop"]
+when = "aliases"
+description = "Stop the Gradle daemons"
+
+# --- Shell code: Tab completion for gw --------------------------------------------
+
+[zsh]
+init = "zsh/init.zsh"
+
+[powershell]
+init = "pwsh/init.ps1"
+
+# --- Palette commands ----------------------------------------------------------
+
+[[command]]
+id = "run"
+title = "Run a Gradle task"
+keywords = ["gradle", "gradlew", "task", "build", "test", "run"]
+run = ["gw", "{task}"]
+
+[[command.input]]
+id = "task"
+label = "Task"
+help = "This project's tasks (in a subproject, its own), then every subproject's by full path (`:app:run`) when that setting is on. The first time in a build Gradle can need a while (half a minute and more for a Fabric or Android build): the picker waits and shows how long so far."
+strict = true
+[command.input.source]
+run = ["gw-tasks"]
+split = "\t"
+column = 1
+detail = 2
+timeout = 10
+
+[[command]]
+id = "stop"
+title = "Stop the Gradle daemons"
+keywords = ["gradle", "daemon", "kill", "memory"]
+run = ["gw", "--stop"]
+
+# --- Snippets ----------------------------------------------------------------
+
+[[snippet]]
+id = "task"
+title = "Run a Gradle task"
+description = "Picks one of this project's tasks, or any subproject's by full path (`:app:run`), and puts it on your prompt (add options before pressing Enter)."
+tags = ["gradle", "java"]
+keywords = ["gradlew", "task", "build"]
+safety = "changes"
+line = "gw {task}"
+
+[[snippet.input]]
+id = "task"
+label = "Task"
+strict = true
+[snippet.input.source]
+run = ["gw-tasks"]
+split = "\t"
+column = 1
+detail = 2
+timeout = 10
+
+[[snippet]]
+id = "test-filter"
+title = "Run only some tests"
+description = "Runs the tests whose class or method names match a pattern, like `*UserServiceTest` or `com.example.Api*`."
+tags = ["gradle", "java"]
+keywords = ["test", "junit", "filter", "single test"]
+safety = "changes"
+line = "gw test --tests {pattern}"
+
+[[snippet.input]]
+id = "pattern"
+label = "Test pattern"
+placeholder = "*UserServiceTest"
+
+[[snippet]]
+id = "continuous"
+title = "Rerun a task whenever files change"
+description = "Runs a task, then watches the sources and runs it again after each change (Ctrl+C stops)."
+tags = ["gradle", "java"]
+keywords = ["watch", "continuous", "auto rebuild", "test"]
+safety = "changes"
+line = "gw --continuous {task}"
+
+[[snippet.input]]
+id = "task"
+label = "Task"
+[snippet.input.source]
+run = ["gw-tasks"]
+split = "\t"
+column = 1
+detail = 2
+timeout = 10
+
+[[snippet]]
+id = "dependency-insight"
+title = "Find out why a dependency is in the build"
+description = "Shows which dependencies pull in a library and which version wins, for the runtime classpath."
+tags = ["gradle", "java"]
+keywords = ["dependencyInsight", "version conflict", "transitive", "why"]
+safety = "safe"
+line = "gw dependencyInsight --configuration runtimeClasspath --dependency {dependency}"
+
+[[snippet.input]]
+id = "dependency"
+label = "Dependency (group, name or both)"
+placeholder = "com.fasterxml.jackson.core"
+
+[[snippet]]
+id = "dependencies"
+title = "Show the runtime dependency tree"
+description = "Lists the libraries the application runs with, and what pulls in each."
+tags = ["gradle", "java"]
+keywords = ["dependencies", "tree", "classpath"]
+safety = "safe"
+line = "gw dependencies --configuration runtimeClasspath"
+
+[[snippet]]
+id = "wrapper-upgrade"
+title = "Upgrade the project's Gradle wrapper"
+description = "Updates gradle-wrapper.properties and the gradlew scripts to a Gradle version (latest: the newest release). Commit the changed files."
+tags = ["gradle", "java"]
+keywords = ["upgrade gradle", "wrapper", "gradle version"]
+safety = "changes"
+line = "gw wrapper --gradle-version {version}"
+
+[[snippet.input]]
+id = "version"
+label = "Gradle version"
+default = "latest"
+placeholder = "latest"
+
+[[snippet]]
+id = "scan"
+title = "Build with a build scan"
+description = "Builds and publishes a build scan to scans.gradle.com (Gradle asks to accept its terms first), with timings, dependencies and test results."
+tags = ["gradle", "java"]
+keywords = ["build scan", "performance", "slow build", "develocity"]
+safety = "changes"
+line = "gw build --scan"
+
+[[snippet]]
+id = "daemon-status"
+title = "Show the running Gradle daemons"
+description = "Lists the Gradle daemons of this Gradle version with their state."
+tags = ["gradle", "java"]
+keywords = ["daemon", "status", "memory"]
+safety = "safe"
+line = "gw --status"
+
+[permissions]
+binaries = "gw and gw-tasks are scripts of this plugin (POSIX sh on Linux and macOS, PowerShell on Windows). gw runs the project's own gradlew (or gradle from PATH) with your arguments and the options from the settings. gw-tasks runs `gw tasks --all` (in a subproject also in the build's root folder, for every subproject's tasks) and keeps the task lists and Gradle's last error in goatty's cache folder."
+shell-code = "Only Tab completion for gw: task names from gw-tasks' cached list (starting the listing in the background the first time; full `:project:task` paths once the word starts with `:`) and Gradle's common options. Nothing runs at startup."
+snippet-sources = "Runs gw-tasks in the current folder, which runs the project's `gradlew tasks --all` (read-only, but it runs the build scripts' configuration, like any Gradle command), so you can pick a task."
+config-files = "gw-tasks.conf holds one line, whether the task picker lists every subproject's tasks (the setting), for gw-tasks to read."

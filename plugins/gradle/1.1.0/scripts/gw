@@ -1,0 +1,62 @@
+#!/bin/sh
+# gw: run Gradle the way the project wants it (goatty's gradle plugin).
+#
+# Runs the nearest gradlew in this folder or a parent, so `gw build` works
+# from any subproject (it builds the project of the folder you're in, like
+# `../gradlew build` would) and from folders inside one, like src/ (it builds
+# the project they belong to). Without a wrapper it runs gradle from PATH.
+# GW_DEFAULT_ARGS holds the options from the plugin's settings (fixed
+# choices, like --console=plain), put before your own arguments.
+set -u
+
+# The nearest project folder (one with a build or settings file) and the
+# nearest gradlew, walking up from here.
+dir=$PWD
+project=
+wrapper=
+while :; do
+  if [ -z "$project" ]; then
+    for f in build.gradle.kts build.gradle settings.gradle.kts settings.gradle; do
+      [ -f "$dir/$f" ] && { project=$dir; break; }
+    done
+  fi
+  if [ -f "$dir/gradlew" ]; then
+    wrapper=$dir/gradlew
+    break
+  fi
+  [ "$dir" = / ] || [ -z "$dir" ] && break
+  dir=$(dirname -- "$dir")
+done
+
+# From a folder inside a project (src/main/java), Gradle would refuse to
+# run: point it at the project with -p. Not when you passed -p yourself.
+if [ -n "$project" ] && [ "$project" != "$PWD" ]; then
+  case " $* " in
+    *" -p "* | *" --project-dir "* | *" --project-dir="*) ;;
+    *) set -- -p "$project" "$@" ;;
+  esac
+fi
+
+# The settings' options are single words without spaces or wildcards.
+set -f
+# shellcheck disable=SC2086
+set -- ${GW_DEFAULT_ARGS:-} "$@"
+set +f
+
+if [ -n "$wrapper" ]; then
+  if [ -x "$wrapper" ]; then
+    exec "$wrapper" "$@"
+  fi
+  # A gradlew checked out without its execute bit (common from Windows).
+  exec sh "$wrapper" "$@"
+fi
+
+if command -v gradle >/dev/null 2>&1; then
+  printf 'gw: no gradlew here or in a parent folder; using %s\n' "$(command -v gradle)" >&2
+  exec gradle "$@"
+fi
+
+printf '%s\n' "gw: no gradlew in $PWD or a parent folder, and gradle isn't installed." \
+  "    In a Gradle project, run gw from its folder. To start one, install Gradle" \
+  "    (your package manager, or SDKMAN) and run: gradle init" >&2
+exit 127
