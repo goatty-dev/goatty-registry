@@ -1,0 +1,105 @@
+#!/bin/sh
+# gw-tasks: the Gradle tasks of the project in this folder, one per line as
+# "name<TAB>description", for goatty's task picker (goatty's gradle plugin).
+#
+# Asking Gradle takes seconds (minutes on a cold daemon), so the list is
+# cached per folder in goatty's cache folder. A cached list is printed at
+# once and refreshed in the background when a build file changed; without
+# one this waits for Gradle (with --cached it doesn't wait, for Tab
+# completion). `gw-tasks --refresh` asks Gradle again.
+set -u
+
+# The nearest project folder (one with a build or settings file), the
+# tasks are that project's; and a gradlew above it, or gradle on PATH.
+dir=$PWD
+project=
+while :; do
+  for f in build.gradle.kts build.gradle settings.gradle.kts settings.gradle; do
+    [ -f "$dir/$f" ] && { project=$dir; break 2; }
+  done
+  [ "$dir" = / ] || [ -z "$dir" ] && break
+  dir=$(dirname -- "$dir")
+done
+if [ -z "$project" ]; then
+  echo "gw-tasks: not in a Gradle project (no build.gradle(.kts) or settings.gradle(.kts) here or in a parent folder)" >&2
+  exit 1
+fi
+root=$project
+while [ ! -f "$root/gradlew" ] && [ "$root" != / ]; do root=$(dirname -- "$root"); done
+[ -f "$root/gradlew" ] || root=$project
+
+# gw sits next to this script (goatty puts both in one folder).
+gw=$(dirname -- "$0")/gw
+[ -x "$gw" ] || gw=gw
+
+cache_dir=${XDG_CACHE_HOME:-$HOME/.cache}/goatty/gradle-tasks
+key=$(printf '%s' "$project" | sed 's|[^A-Za-z0-9._-]|_|g' | cut -c 1-200)
+cache=$cache_dir/$key.tsv
+
+# Is a build file (or the wrapper's version) newer than the cache?
+stale() {
+  [ -s "$cache" ] || return 0
+  [ -n "$(find "$root" -maxdepth 4 \( -name build -o -name .gradle -o -name .git -o -name node_modules \) -prune -o \
+    \( -name '*.gradle' -o -name '*.gradle.kts' -o -name 'gradle.properties' -o -name '*.versions.toml' \
+    -o -name 'gradle-wrapper.properties' \) -newer "$cache" -print 2>/dev/null | head -n 1)" ]
+}
+
+# `gradle tasks --all` with headings, blank lines and rules dropped: what's
+# left is "name - description" (or a bare name).
+refresh() {
+  mkdir -p -- "$cache_dir" 2>/dev/null || exit 1
+  # One refresh per folder at a time (a lock left by a killed one expires).
+  lock=$cache.lock
+  [ -n "$(find "$lock" -maxdepth 0 -mmin +10 2>/dev/null)" ] && rmdir -- "$lock" 2>/dev/null
+  mkdir -- "$lock" 2>/dev/null || return 0
+  trap 'rmdir -- "$lock" 2>/dev/null' EXIT
+  tmp=$cache.tmp.$$
+  if (cd -- "$project" && "$gw" tasks --all --quiet --console=plain) </dev/null 2>/dev/null |
+    awk '
+      /^[A-Za-z][A-Za-z0-9_.:-]*( - .*)?$/ {
+        name = $1; desc = ""
+        if (index($0, " - ")) desc = substr($0, index($0, " - ") + 3)
+        if (!seen[name]++) printf "%s\t%s\n", name, desc
+      }' >"$tmp" && [ -s "$tmp" ]; then
+    command mv -f -- "$tmp" "$cache"
+  else
+    command rm -f -- "$tmp"
+    return 1
+  fi
+}
+
+# Refresh outside goatty's time limit for listing: goatty stops the
+# listing's process group, so the refresh gets a session of its own.
+refresh_in_background() {
+  if command -v setsid >/dev/null 2>&1; then
+    setsid "$0" --refresh </dev/null >/dev/null 2>&1 &
+  else
+    (set -m; "$0" --refresh </dev/null >/dev/null 2>&1 &)
+  fi
+}
+
+case ${1:-} in
+  --refresh) refresh; exit ;;
+esac
+
+if [ -s "$cache" ]; then
+  cat -- "$cache"
+  stale && refresh_in_background
+  exit 0
+fi
+# Tab completion doesn't wait: it starts the refresh and has the list next time.
+if [ "${1:-}" = --cached ]; then
+  refresh_in_background
+  exit 0
+fi
+# First time here: wait for Gradle, but keep the refresh running if goatty
+# gives up on us, so the next try has the list.
+refresh_in_background
+i=0
+while [ $i -lt 95 ]; do
+  [ -s "$cache" ] && { cat -- "$cache"; exit 0; }
+  sleep 0.1 2>/dev/null || sleep 1
+  i=$((i + 1))
+done
+echo "gw-tasks: Gradle is still starting; try again in a moment" >&2
+exit 1

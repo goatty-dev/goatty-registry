@@ -1,0 +1,220 @@
+schema = 1
+id = "java"
+name = "Java"
+version = "1.0.0"
+summary = "Switch JDKs per project: JAVA_HOME follows .java-version, `jdk use 21`, `jdk install 21`"
+description = """
+Points JAVA_HOME and `java` at the JDK each project asks for, as you cd into it. Projects \
+name their Java in `.java-version` (jenv, IntelliJ, mise), `.sdkmanrc` (SDKMAN) or \
+`.tool-versions` (asdf, mise); outside projects the default version from the settings is \
+used, or the Java your system has. The `jdk` command lists the JDKs already on the computer \
+(from your package manager, IntelliJ's ~/.jdks, Gradle's toolchains, SDKMAN, mise, asdf, \
+Homebrew and the vendors' installers), switches the current shell (`jdk use 17`), pins a \
+project (`jdk local 21`) and installs Eclipse Temurin builds (`jdk install 21`). Note: \
+`jdk install` downloads JDKs from Adoptium's GitHub releases itself, checked against the \
+SHA-256 Adoptium publishes, outside goatty's own verification. Use it instead of SDKMAN's, \
+jenv's or mise's Java switching, not together with them.
+"""
+publisher = "goatty"
+homepage = "https://adoptium.net"
+license = "MIT OR Apache-2.0"
+keywords = ["java", "jdk", "java_home", "jvm", "temurin", "openjdk", "sdkman", "jenv", "kotlin", "runtime"]
+
+[compat]
+goatty = ">=0.4.5"
+os = ["linux", "macos", "windows"]
+shells = ["zsh", "powershell"]
+
+# --- The jdk command -----------------------------------------------------------
+
+[[script]]
+name = "jdk"
+file = "scripts/jdk"
+os = ["linux", "macos"]
+description = "Lists, finds and installs JDKs; the shell function adds `jdk use` and `jdk auto`"
+
+[[script]]
+name = "jdk"
+file = "scripts/jdk.ps1"
+os = ["windows"]
+description = "Lists, finds and installs JDKs; the shell function adds `jdk use` and `jdk auto`"
+
+# --- Settings ----------------------------------------------------------------
+
+[[setting]]
+id = "auto_switch"
+label = "Switch Java per project on cd"
+help = "Entering a folder with a `.java-version`, `.sdkmanrc` (java=…) or `.tool-versions` (java …), or a folder below it, points JAVA_HOME and `java` at that JDK. The nearest file wins. `jdk use` in a shell, or setting JAVA_HOME yourself, overrides it until `jdk auto`."
+type = "bool"
+default = true
+group = "Projects"
+
+[[setting]]
+id = "default_version"
+label = "Default Java version"
+help = "The Java to use outside projects, like `21`, `17.0.9` or `temurin-21`. Empty: the Java your system or your own JAVA_HOME provides."
+type = "string"
+default = ""
+placeholder = "21"
+group = "Java"
+
+[[setting]]
+id = "install_dir"
+label = "Where jdk install puts JDKs"
+help = "`jdk install` unpacks Temurin JDKs here, one folder each. The default, ~/.jdks, is where IntelliJ IDEA keeps the JDKs it downloads, so IntelliJ, Gradle and jdk all see the same ones."
+type = "path"
+default = "~/.jdks"
+group = "Installing"
+
+[[setting]]
+id = "extra_dirs"
+label = "More folders with JDKs"
+help = "Folders whose subfolders are JDKs, besides the usual places (your package manager's, IntelliJ's ~/.jdks, Gradle's toolchains, SDKMAN, mise, asdf, Homebrew and the vendors' installers). Run `jdk refresh` after adding a JDK to one."
+type = "list"
+separator = "path"
+default = []
+placeholder = "/opt/jdks"
+group = "Installing"
+advanced = true
+
+# --- Environment for the jdk script --------------------------------------------
+
+[[env]]
+name = "JDK_INSTALL_DIR"
+value = "{install_dir}"
+
+[[env]]
+name = "JDK_SEARCH_PATH"
+value = "{extra_dirs}"
+
+[[env]]
+name = "JDK_DEFAULT_VERSION"
+value = "{default_version}"
+
+# --- Shell code: switching JAVA_HOME -------------------------------------------
+
+[zsh]
+init = "zsh/init.zsh"
+
+[powershell]
+init = "pwsh/init.ps1"
+
+# --- Palette commands ----------------------------------------------------------
+
+[[command]]
+id = "use"
+title = "Use a JDK in this shell"
+keywords = ["java", "jdk", "java_home", "switch", "version"]
+run = ["jdk", "use", "{version}"]
+
+[[command.input]]
+id = "version"
+label = "JDK"
+help = "The JDKs on this computer. This shell keeps it until `jdk auto`."
+strict = true
+[command.input.source]
+run = ["jdk", "list", "--plain"]
+split = "\t"
+column = 1
+detail = 3
+on_fail = "No JDKs found: install one with `jdk install 21`"
+timeout = 5
+
+[[command]]
+id = "local"
+title = "Set this project's Java version (.java-version)"
+keywords = ["java", "jdk", "pin", "project", "java-version"]
+run = ["jdk", "local", "{version}"]
+
+[[command.input]]
+id = "version"
+label = "Java version"
+help = "Written to .java-version in this folder: a major version like 21 keeps working when the JDK gets updates."
+placeholder = "21"
+[command.input.source]
+run = ["jdk", "list", "--ids"]
+timeout = 5
+
+[[command]]
+id = "install"
+title = "Install a JDK (Eclipse Temurin)"
+keywords = ["java", "jdk", "download", "temurin", "adoptium", "openjdk"]
+run = ["jdk", "install", "{version}"]
+
+[[command.input]]
+id = "version"
+label = "Java version"
+type = "choice"
+default = "25"
+choices = [
+  { value = "25", label = "Java 25 (LTS)" },
+  { value = "21", label = "Java 21 (LTS)" },
+  { value = "17", label = "Java 17 (LTS)" },
+  { value = "11", label = "Java 11 (LTS)" },
+  { value = "8", label = "Java 8 (LTS)" },
+]
+
+# --- Snippets ----------------------------------------------------------------
+
+[[snippet]]
+id = "list"
+title = "List the JDKs on this computer"
+description = "Every JDK jdk found, newest first; * marks the one JAVA_HOME points at."
+tags = ["java", "jdk"]
+keywords = ["java versions", "jvm", "installed"]
+safety = "safe"
+line = "jdk list"
+
+[[snippet]]
+id = "current"
+title = "Show which JDK this shell uses, and why"
+description = "The JDK JAVA_HOME points at and what chose it: a version file, `jdk use` or the default."
+tags = ["java", "jdk"]
+keywords = ["java_home", "version", "which java"]
+safety = "safe"
+line = "jdk current"
+
+[[snippet]]
+id = "install"
+title = "Install a JDK (Eclipse Temurin)"
+description = "Downloads the newest Temurin build of a Java version into ~/.jdks (or the folder in the settings), checked against Adoptium's published SHA-256."
+tags = ["java", "jdk"]
+keywords = ["download java", "temurin", "adoptium", "openjdk"]
+safety = "changes"
+line = "jdk install {version}"
+
+[[snippet.input]]
+id = "version"
+label = "Java version (empty: the newest LTS)"
+placeholder = "21"
+optional = true
+
+[[snippet]]
+id = "properties"
+title = "Show the JVM's system properties"
+description = "Prints java.version, java.home, the vendor, file encoding and the other properties the running JDK reports."
+tags = ["java", "jdk"]
+keywords = ["java -version", "system properties", "encoding", "jvm info"]
+safety = "safe"
+line = "java -XshowSettings:properties -version"
+
+[[snippet]]
+id = "run-file"
+title = "Run a Java source file without compiling it first"
+description = "Runs a single .java file directly (Java 11 and later); add program arguments before pressing Enter."
+tags = ["java"]
+keywords = ["java file", "script", "single file", "main"]
+safety = "changes"
+line = "java {file}"
+
+[[snippet.input]]
+id = "file"
+label = "Java file"
+type = "path"
+must_exist = true
+
+[permissions]
+binaries = "jdk is a script of this plugin (POSIX sh on Linux and macOS, PowerShell on Windows): it lists the JDKs on this computer, writes .java-version when you run `jdk local`, and installs or removes Temurin JDKs in the folder from the settings only when you run `jdk install` or `jdk remove`. It keeps its list of JDKs in goatty's cache folder."
+shell-code = "Defines the `jdk` shell function (for `jdk use`, `jdk auto` and `jdk current`) and its Tab completion. When the shell starts, and after each cd while switching per project is on, it reads .java-version, .sdkmanrc and .tool-versions in the folder and its parents, asks the jdk script which JDK folder that version means, and sets JAVA_HOME and puts that JDK's bin folder first on PATH. Nothing else runs."
+network = "Only `jdk install` uses the network: it asks api.adoptium.net for the newest Temurin release and downloads it and its published SHA-256 from Adoptium's GitHub releases."
+snippet-sources = "Runs `jdk list` (read-only) so you can pick one of the JDKs on this computer."

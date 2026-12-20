@@ -1,0 +1,30 @@
+# How galleries (goatty's website, Settings → Plugins → Browse) show this
+# plugin. Not versioned: editing it needs no new plugin version and never
+# changes what goatty installs. Format: CONTRIBUTING.md#showcase
+
+group = "languages"
+
+[[example]]
+type = "jdk list"
+does = "the JDKs on this computer; * is the one in use"
+output = """
+  25.0.5.1     temurin     /usr/lib/jvm/java-25-temurin
+* 21.0.13.1    temurin     /usr/lib/jvm/java-21-temurin
+  17.0.21.1    temurin     /usr/lib/jvm/java-17-temurin
+  11.0.33.1    temurin     /usr/lib/jvm/java-11-temurin
+"""
+
+[[example]]
+type = "jdk use 17"
+does = "this shell's JAVA_HOME and java, until jdk auto"
+output = """
+Java 17.0.21.1 (Eclipse Adoptium) in /usr/lib/jvm/java-17-temurin
+  set with jdk use in this shell (jdk auto goes back)
+"""
+
+[[example]]
+type = "jdk local 21"
+does = "pins this project: cd into it and JAVA_HOME follows"
+output = """
+Wrote .java-version (21)
+"""
