@@ -13,10 +13,13 @@
 #
 # Asking Gradle takes seconds (minutes on a cold daemon), so each list is
 # cached per folder in goatty's cache folder. A cached list is printed at
-# once and refreshed in the background when a build file changed; without
-# one this waits for Gradle a moment (with --cached it doesn't wait, for Tab
-# completion). A cold Gradle often needs longer than goatty gives a list
-# (10 s), so after 2 s this answers "pending" (exit 75, with how long Gradle
+# once and refreshed in the background when a build file changed: then this
+# answers "pending" (exit 75) with the old list, so the picker shows it and
+# asks again until the refresh is done (goatty on Windows stops what a list
+# program leaves running unless it answers pending, goatty-dev/goatty#657).
+# Without a list this waits for Gradle a moment (with --cached it doesn't
+# wait, for Tab completion). A cold Gradle often needs longer than goatty
+# gives a list (10 s), so after 2 s this answers "pending" (exit 75, with how long Gradle
 # has been at it on stderr) and the picker asks again until the list is
 # there. `gw-tasks --refresh` asks Gradle again.
 $mode = if ($args.Count -gt 0) { [string]$args[0] } else { '' }
@@ -59,13 +62,18 @@ function Test-LockAlive([string]$lock) {
 # `gradle tasks --all` in $folder, with headings, blank lines and rules
 # dropped: what's left is "name - description" (or a bare name). From a
 # build's root folder the subprojects' tasks come as "sub:name".
-function Invoke-Refresh([string]$folder) {
+function Invoke-Refresh([string]$folder, [bool]$locked = $false) {
     if (-not (Test-Path -LiteralPath $cacheDir)) { [void](New-Item -ItemType Directory -Path $cacheDir -Force) }
     $cache = Get-CachePath $folder
     # One refresh per folder at a time (not counting one that was stopped).
     $lock = "$cache.lock"
-    if ((Test-Path -LiteralPath $lock) -and -not (Test-LockAlive $lock)) { Remove-Item -LiteralPath $lock -Recurse -Force -ErrorAction SilentlyContinue }
-    try { [void](New-Item -ItemType Directory -Path $lock -ErrorAction Stop) } catch { return $true }
+    # With $locked, Start-LockedRefresh made the lock for this process (it
+    # has no process id yet).
+    $adopt = $locked -and (Test-Path -LiteralPath $lock -PathType Container) -and -not (Test-Path -LiteralPath (Join-Path $lock 'pid'))
+    if (-not $adopt) {
+        if ((Test-Path -LiteralPath $lock) -and -not (Test-LockAlive $lock)) { Remove-Item -LiteralPath $lock -Recurse -Force -ErrorAction SilentlyContinue }
+        try { [void](New-Item -ItemType Directory -Path $lock -ErrorAction Stop) } catch { return $true }
+    }
     try {
         [IO.File]::WriteAllText((Join-Path $lock 'pid'), [string]$PID)
         [IO.File]::WriteAllText((Join-Path $lock 'started'), [string][DateTimeOffset]::UtcNow.ToUnixTimeSeconds())
@@ -104,15 +112,36 @@ function Invoke-Refresh([string]$folder) {
 }
 
 # Refresh $folder outside goatty's time limit for listing, in a process of
-# its own.
-function Start-Refresh([string]$folder) {
+# its own (with -Locked: it takes over the lock Start-LockedRefresh made).
+function Start-Refresh {
+    [CmdletBinding()]
+    param([string]$folder, [switch]$Locked)
     $exe = (Get-Process -Id $PID).Path
     $self = $PSCommandPath
-    Start-Process -FilePath $exe -ArgumentList @('-NoProfile', '-NonInteractive', '-File', "`"$self`"", '--refresh-dir', "`"$folder`"") `
-        -WorkingDirectory $folder -WindowStyle Hidden | Out-Null
+    $list = @('-NoProfile', '-NonInteractive', '-File', "`"$self`"", '--refresh-dir', "`"$folder`"")
+    if ($Locked) { $list += '--locked' }
+    Start-Process -FilePath $exe -ArgumentList $list -WorkingDirectory $folder -WindowStyle Hidden | Out-Null
 }
 
-if ($mode -eq '--refresh-dir') { [void](Invoke-Refresh ([string]$args[1])); exit 0 }
+# Start-Refresh, taking the refresh's lock here first: the picker asks again
+# after 1.5 s, while the new PowerShell may still be starting, and should see
+# that one running instead of starting another. $false when one already runs.
+function Start-LockedRefresh([string]$folder) {
+    if (-not (Test-Path -LiteralPath $cacheDir)) { [void](New-Item -ItemType Directory -Path $cacheDir -Force) }
+    $lock = "$(Get-CachePath $folder).lock"
+    if ((Test-Path -LiteralPath $lock) -and -not (Test-LockAlive $lock)) { Remove-Item -LiteralPath $lock -Recurse -Force -ErrorAction SilentlyContinue }
+    try { [void](New-Item -ItemType Directory -Path $lock -ErrorAction Stop) } catch { return $false }
+    try {
+        [IO.File]::WriteAllText((Join-Path $lock 'started'), [string][DateTimeOffset]::UtcNow.ToUnixTimeSeconds())
+        Start-Refresh $folder -Locked -ErrorAction Stop
+    } catch {
+        Remove-Item -LiteralPath $lock -Recurse -Force -ErrorAction SilentlyContinue
+        return $false
+    }
+    return $true
+}
+
+if ($mode -eq '--refresh-dir') { [void](Invoke-Refresh ([string]$args[1]) ($args.Count -gt 2 -and $args[2] -eq '--locked')); exit 0 }
 
 # The nearest project folder (one with a build or settings file), the
 # tasks are that project's; the build it belongs to (the nearest folder with
@@ -160,10 +189,14 @@ if ($mode -eq '--refresh') {
 
 function Test-Have([string]$file) { Test-Path -LiteralPath $file -PathType Leaf }
 
-# Is a build file (or the wrapper's version) newer than cache $file?
+# Is a build file (or the wrapper's version) newer than cache $file? One
+# dated in the future (copied from a machine with another clock) counts once
+# it's changed here: else the picker would wait for a refresh after every
+# refresh.
 function Test-Stale([string]$file) {
     if (-not (Test-Have $file)) { return $true }
     $stamp = (Get-Item -LiteralPath $file).LastWriteTimeUtc
+    $future = [DateTime]::UtcNow.AddMinutes(1)
     $names = @('*.gradle', '*.gradle.kts', 'gradle.properties', '*.versions.toml', 'gradle-wrapper.properties')
     $skip = @('build', '.gradle', '.git', 'node_modules')
     $queue = New-Object System.Collections.Generic.Queue[object]
@@ -173,7 +206,7 @@ function Test-Stale([string]$file) {
         foreach ($e in Get-ChildItem -LiteralPath $item[0] -Force -ErrorAction SilentlyContinue) {
             if ($e.PSIsContainer) {
                 if ($item[1] -lt 3 -and $e.Name -notin $skip) { $queue.Enqueue(@($e.FullName, $item[1] + 1)) }
-            } elseif ($e.LastWriteTimeUtc -gt $stamp) {
+            } elseif ($e.LastWriteTimeUtc -gt $stamp -and $e.LastWriteTimeUtc -lt $future) {
                 foreach ($n in $names) { if ($e.Name -like $n) { return $true } }
             }
         }
@@ -266,6 +299,29 @@ function Start-Listing([string]$folder, [string]$file) {
     Start-Refresh $folder
 }
 
+# Cache $file of $folder is older than a build file: refresh it in the
+# background. $true when the picker should get a pending answer with the
+# list as it is (exit 75), so it asks again and shows the new one; $false
+# for Tab completion (--cached: it has the new list next time) and when the
+# last refresh failed since and no build file changed after that (Gradle's
+# error is in $file.err; the old list is what there is).
+function Update-Stale([string]$folder, [string]$file) {
+    if (Test-LockAlive "$file.lock") { return ($mode -ne '--cached') }
+    $err = Get-Item -LiteralPath "$file.err" -ErrorAction SilentlyContinue
+    if ($err -and $err.LastWriteTimeUtc -gt (Get-Item -LiteralPath $file).LastWriteTimeUtc -and -not (Test-Stale "$file.err")) { return $false }
+    $started = Start-LockedRefresh $folder
+    return ($mode -ne '--cached') -and ($started -or (Test-LockAlive "$file.lock"))
+}
+
+# Exit, after the list was printed: pending while a refresh runs.
+function Exit-Listed([bool]$pending) {
+    if ($pending) {
+        [Console]::Error.WriteLine('Updating the task list (a build file changed)')
+        exit 75
+    }
+    exit 0
+}
+
 # A list's own tasks: the subprojects' ones ("sub:name") are in the
 # qualified part.
 function Get-Own([string]$file) { Get-Content -LiteralPath $file | Where-Object { -not ($_.Split("`t", 2)[0]).Contains(':') } }
@@ -285,6 +341,7 @@ function Get-Qualified([string]$file, [bool]$skipRoot) {
 
 # One list, from this folder's project: 1.0.0's behaviour, and with the
 # setting on in a build's root folder, where that list has everything.
+$pending = $false
 if (-not $all -or $build -eq $project) {
     if (-not (Test-Have $cache)) {
         Start-Listing $project $cache
@@ -293,7 +350,7 @@ if (-not $all -or $build -eq $project) {
         $state = Wait-For $cache
         if ($state -ne 'ok') { Exit-NoList $cache $state }
     } elseif (Test-Stale $cache) {
-        Start-Refresh $project
+        $pending = Update-Stale $project $cache
     }
     if ($all) {
         Get-Own $cache
@@ -301,7 +358,7 @@ if (-not $all -or $build -eq $project) {
     } else {
         Get-Content -LiteralPath $cache
     }
-    exit 0
+    Exit-Listed $pending
 }
 
 # In a subproject with the setting on: the build root's list has everything.
@@ -311,7 +368,7 @@ if (-not (Test-Have $bcache)) {
     $state = Wait-For $bcache
     if ($state -ne 'ok') { Exit-NoList $bcache $state }
 } elseif (Test-Stale $bcache) {
-    Start-Refresh $build
+    $pending = Update-Stale $build $bcache
 }
 # This project's own tasks are the ones under its path there, which is its
 # folder below the root (app\core → :app:core) unless the settings script
@@ -328,7 +385,7 @@ $mine = @(foreach ($line in Get-Content -LiteralPath $bcache) {
     })
 if ($mine.Count -eq 0) {
     if (Test-Have $cache) {
-        if (Test-Stale $cache) { Start-Refresh $project }
+        if ((Test-Stale $cache) -and (Update-Stale $project $cache)) { $pending = $true }
     } elseif (-not (Test-Have "$cache.err") -or (Test-LockAlive "$cache.lock") -or (Test-Stale "$cache.err")) {
         Start-Refresh $project
         # Still listing: pending, for the whole list next time (a failed
@@ -339,4 +396,4 @@ if ($mine.Count -eq 0) {
 }
 $mine
 Get-Qualified $bcache $false
-exit 0
+Exit-Listed $pending
